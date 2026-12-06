@@ -1,0 +1,43 @@
+translation:
+	locales:
+		whitelist: [sk, en, cs] # povolené jazyky
+		default: sk             # predvolený jazyk
+		fallback: [sk]
+	dirs:
+		- %appDir%/lang         # priečinok, kde máte prekladové súbory
+
+php:
+	date.timezone: Europe/Prague
+
+application:
+	errorPresenter: Error
+	mapping:
+		Admin: AdminModule\*Presenter
+		Front: App\Presentation\Front\*\*Presenter
+		*: App\Presentation\*\*Presenter
+session:
+	expiration: 30 days
+
+extensions:
+	dibi: Dibi\Bridges\Nette\DibiExtension3
+	translation: Contributte\Translation\DI\TranslationExtension
+
+services:
+	- App\Core\RouterFactory::createRouter
+	- App\Model\HomepageRepository
+	- App\Model\ClankyRepository
+	- App\Model\GaleriaRepository
+
+	- AdminModule\Todo\Authenticator
+	- AdminModule\Todo\UserRepository
+	- AdminModule\Todo\ClankyRepository
+	- AdminModule\Todo\SpravaRepository
+	- AdminModule\Todo\StrankaRepository
+	- AdminModule\Todo\HomepageRepository
+	- AdminModule\Todo\NastaveniaRepository
+	- AdminModule\Todo\UploadRepository
+	- AdminModule\Todo\MultimediaRepository
+	- AdminModule\Todo\GaleriaclankyRepository
+	- AdminModule\Todo\KategorieRepository
+
+

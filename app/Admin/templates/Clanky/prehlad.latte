@@ -1,0 +1,43 @@
+
+{block title}
+{_" Prehľad článkov "}
+{/block}
+{block head}
+<style>
+    body{
+        color: black;    
+    }     
+</style>
+{/block}
+{block content}
+
+{foreach $flashes as $flash}
+    <div class="flash {$flash->type} success message" style="width:680px; position:relative;">{$flash->message}</div>
+{/foreach}
+<div>
+    &nbsp    
+</div>
+<div>    
+    {control grid}
+</div>
+<div style="float:left;">
+	<a n:href="Homepage:default"><img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
+</div>
+<div style="float:right;">
+		<a n:href="Clanky:createnew"><img src="{$basePath}/admin-assets/images/ikonky/icon_add.png" alt="Pridaj" width="50" height="50" class="edit icon"></i></a>
+</div>
+
+{/block}
+
+{block scripts}
+<script language="JavaScript">
+    $(".grid-action-delete").click(function() {
+        return  confirm("Naozaj chcete odstrániť túto položku ?");
+    });
+    function remove_data()
+    {
+        return  confirm("Naozaj chcete odstrániť túto položku ?");
+    }
+</script>
+{/block}
+

@@ -1,0 +1,340 @@
+{block title}
+    {_" Pridaj nový článok "}
+{/block}
+
+{block content}
+<!-- Zoznam priradených galérií -->
+<div class="card shadow-sm mb-4" n:if="!empty($zoznamgalerii)">
+    <div class="card-header">
+        <h6 class="mb-0">{_"Priradené galérie k článku"}</h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 100px;">{_"Náhľad"}</th>
+                        <th>{_"Názov galérie"}</th>
+                        <th>{_"Kategória"}</th>
+                        <th class="text-end" style="width: 150px;">{_"Možnosti"}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr n:foreach="$zoznamgalerii as $v">
+                        <td>
+                            <img src="{$basePath}/{$v['url']}" alt="galeria" class="img-thumbnail" style="width: 45px; height: 45px; object-fit: cover;">
+                        </td>
+                        <td class="fw-semibold">{$v['gallery_nazov']}</td>
+                        <td><span class="badge bg-secondary">{$v['nazov']}</span></td>
+                        <td class="text-end">
+                            <a n:href="Galeriaclanky:editovat, $v['id_clanku_galeria']" class="btn btn-sm btn-outline-primary me-1">{_"Editovať"}</a>
+                            <a n:href="Galeriaclanky:delete, $v['id_clanku_galeria']" onclick="return remove_data();" class="btn btn-sm btn-outline-danger">{_"Vymazať"}</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Hlavný formulár článku -->
+{form mojPrvyForm}
+    <div n:if="$form->hasErrors()" class="alert alert-danger">
+        <ul class="mb-0">
+            <li n:foreach="$form->errors as $error">{$error}</li>
+        </ul>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <!-- Záložky článku (Bootstrap 5) -->
+            <ul class="nav nav-tabs card-header-tabs" id="clanokTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="hlavicka-tab" data-bs-toggle="tab" data-bs-target="#clanok-tabs-1" type="button" role="tab">
+                        {_"Hlavička článku"}
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="telo-tab" data-bs-toggle="tab" data-bs-target="#clanok-tabs-2" type="button" role="tab">
+                        {_"Telo článku"}
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tlačidlo na otvorenie multimédií -->
+            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#mediaModal">
+                {_"Multimédiá / Pridať súbor"}
+            </button>
+        </div>
+
+        <div class="card-body">
+            <div class="tab-content" id="clanokTabsContent">
+                <!-- Záložka 1: Základné údaje a hlavička -->
+                <div class="tab-pane fade show active" id="clanok-tabs-1" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            {label nazov, class => 'form-label fw-bold' /}
+                            {input nazov}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {label autor, class => 'form-label fw-bold' /}
+                            {input autor}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {label id_kat, class => 'form-label fw-bold' /}
+                            {input id_kat}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {label hash_id, class => 'form-label fw-bold' /}
+                            {input hash_id}
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check form-switch">
+                        {input viditelnost}
+                        {label viditelnost, class => 'form-check-label fw-bold' /}
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            {label hlavicka, class => 'form-label fw-bold mb-0' /}
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#mediaModal">
+                                {_"Pridať súbor"}
+                            </button>
+                        </div>
+                        {input hlavicka}
+                    </div>
+                </div>
+
+                <!-- Záložka 2: Telo článku -->
+                <div class="tab-pane fade" id="clanok-tabs-2" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        {label text, class => 'form-label fw-bold mb-0' /}
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#mediaModal">
+                            {_"Pridať súbor"}
+                        </button>
+                    </div>
+                    {input text}
+                </div>
+            </div>
+        </div>
+
+        <!-- Spodná lišta s tlačidlami -->
+        <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="d-flex gap-2">
+                <a n:href="Clanky:prehlad" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="20" height="20">
+                    <span>{_"Späť"}</span>
+                </a>
+                <a n:href="Galeriaclanky:default" class="btn btn-outline-info d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon-48-category.png" alt="Galéria" width="20" height="20">
+                    <span>{_"Galérie"}</span>
+                </a>
+                <button type="button" class="btn btn-outline-warning reset_form d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_delete.png" alt="Vyčistiť" width="20" height="20">
+                    <span>{_"Vyčistiť"}</span>
+                </button>
+            </div>
+
+            {input send, class => 'btn btn-primary px-4'}
+        </div>
+    </div>
+{/form}
+<!-- Bootstrap 5 Modal pre multimédiá -->
+<div class="modal fade" id="mediaModal" tabindex="-1" aria-labelledby="mediaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediaModalLabel">{_"Multimédiá a súbory"}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Upload nových súborov -->
+                <div class="mb-3 p-3 bg-light rounded border">
+                    {form uploadfilesForm}
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-9">
+                                {label subor, class => 'form-label fw-bold' /}
+                                {input subor}
+                            </div>
+                            <div class="col-md-3">
+                                {input upload, class => 'btn btn-primary w-100'}
+                            </div>
+                        </div>
+                    {/form}
+                </div>
+
+                <!-- Záložky typov súborov (Bootstrap 5) -->
+                <ul class="nav nav-tabs mb-3" id="mediaTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="jpg-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-1" type="button" role="tab">{_"JPG"}</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="rar-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-2" type="button" role="tab">{_"RAR"}</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pdf-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-3" type="button" role="tab">{_"PDF"}</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="vsetko-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-4" type="button" role="tab">{_"Všetko"}</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="mediaTabsContent">
+                    <!-- JPG -->
+                    <div class="tab-pane fade show active" id="media-tabs-1" role="tabpanel">
+                        <div class="list-group" style="max-height: 350px; overflow-y: auto;">
+                            <div n:ifset="$jpg" n:foreach="$jpg as $jpgf" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/road_web/images/{$jpgf['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$jpgf['file']}</span>
+                                </div>
+                                <a href="{$jpgf['file']}" class="btn btn-sm btn-outline-success pridanie">{_"Vložiť obrázok"}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAR -->
+                    <div class="tab-pane fade" id="media-tabs-2" role="tabpanel">
+                        <div class="list-group" style="max-height: 350px; overflow-y: auto;">
+                            <div n:ifset="$rar" n:foreach="$rar as $rarf" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/road_web/images/{$rarf['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$rarf['file']}</span>
+                                </div>
+                                <a href="{$rarf['file']}" class="btn btn-sm btn-outline-primary pridaniesuboru">{_"Vložiť odkaz"}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PDF -->
+                    <div class="tab-pane fade" id="media-tabs-3" role="tabpanel">
+                        <div class="list-group" style="max-height: 350px; overflow-y: auto;">
+                            <div n:ifset="$pdf" n:foreach="$pdf as $pdff" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/road_web/images/{$pdff['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$pdff['file']}</span>
+                                </div>
+                                <a href="{$pdff['file']}" class="btn btn-sm btn-outline-primary pridaniesuboru">{_"Vložiť odkaz"}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Všetko s vyhľadávaním -->
+                    <div class="tab-pane fade" id="media-tabs-4" role="tabpanel">
+                        <div class="mb-2">
+                            <input type="text" id="search-criteria" class="form-control" placeholder="{_'Vyhľadávanie súboru...'}">
+                        </div>
+                        <div class="list-group friends" style="max-height: 320px; overflow-y: auto;">
+                            <div n:ifset="$vsetko" n:foreach="$vsetko as $vsetkof" class="list-group-item d-flex justify-content-between align-items-center friend_holder" id="{$vsetkof['file']}">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/road_web/images/{$vsetkof['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$vsetkof['file']}</span>
+                                </div>
+                                <a href="{$vsetkof['file']}" class="btn btn-sm btn-outline-primary pridaniesuboru">{_"Vložiť odkaz"}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{_"Zavrieť"}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}
+
+{block scripts}
+{include parent}
+<script src="{$basePath}/admin-assets/ckeditor2/ckeditor.js"></script>
+<script>
+    var basePath = {$basePath};
+    var uploadUrl = {link uploadImage!};
+    var confirmDeleteText = {_"Naozaj chcete odstrániť túto galériu?"};
+
+    function remove_data() {
+        return confirm(confirmDeleteText);
+    }
+
+    // Inicializácia CKEditora
+    var editorText = CKEDITOR.replace('text', {
+        extraPlugins: 'uploadimage',
+        uploadUrl: uploadUrl,
+        filebrowserImageUploadUrl: uploadUrl,
+        filebrowserUploadMethod: 'xhr',
+        versionCheck: false,
+        height: 340
+    });
+
+    var editorHlavicka = CKEDITOR.replace('hlavicka', {
+        extraPlugins: 'uploadimage',
+        uploadUrl: uploadUrl,
+        filebrowserImageUploadUrl: uploadUrl,
+        filebrowserUploadMethod: 'xhr',
+        versionCheck: false,
+        height: 220
+    });
+
+    // Pomocná funkcia pre vloženie HTML do aktívneho CKEditora (podľa aktívnej záložky)
+    function vlozDoAktivnehoEditora(html) {
+        if (CKEDITOR.currentInstance) {
+            CKEDITOR.currentInstance.insertHtml(html);
+        } else if ($('#clanok-tabs-2').hasClass('active')) {
+            editorText.insertHtml(html);
+        } else {
+            editorHlavicka.insertHtml(html);
+        }
+        // Automatické zatvorenie Bootstrap 5 modálu po vložení
+        var modalEl = document.getElementById('mediaModal');
+        var modal = bootstrap.Modal.getInstance(modalEl);
+        if (modal) {
+            modal.hide();
+        }
+    }
+
+    $(function() {
+        // Živé vyhľadávanie v záložke Všetko
+        $("#search-criteria").on("keyup", function() {
+            var str = $(this).val();
+            $(".friends .friend_holder").each(function() {
+                var fileId = $(this).attr("id");
+                if (fileId) {
+                    if (!fileId.match(new RegExp(str, "i"))) {
+                        $(this).addClass("d-none");
+                    } else {
+                        $(this).removeClass("d-none");
+                    }
+                }
+            });
+        });
+
+        // Reset formulára
+        $(".reset_form").click(function() {
+            $(':input', 'form').not(':button, :submit, :reset, :hidden, #frm-mojPrvyForm-autor')
+                .val('')
+                .prop('checked', false)
+                .prop('selected', false);
+            editorText.setData('');
+            editorHlavicka.setData('');
+        });
+
+        // Vloženie obrázka do editora
+        $(".pridanie").click(function(event) {
+            event.preventDefault();
+            var vypis = $(this).attr('href');
+            vlozDoAktivnehoEditora('<img src="' + basePath + '/data/subory/' + vypis + '" style="max-width: 100%; height: auto;">');
+        });
+
+        // Vloženie odkazu na súbor do editora
+        $(".pridaniesuboru").click(function(event) {
+            event.preventDefault();
+            var vypis = $(this).attr('href');
+            vlozDoAktivnehoEditora('<a href="' + basePath + '/data/subory/' + vypis + '">' + vypis + '</a> ');
+        });
+    });
+</script>
+{/block}

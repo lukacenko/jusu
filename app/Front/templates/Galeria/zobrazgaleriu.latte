@@ -1,0 +1,70 @@
+{block head}
+<style type="text/css">
+.lb-outerContainer {
+
+      width: 600px !important;
+}
+</style> 
+{/block}
+{block content}
+            <div class="portfolio">
+               <div class="row">
+                  <div class="span12">
+                    <div id="portfolio">
+                       {foreach $data_pre_form as $k=>$v}
+                        <a href="{$basePath.$v['url']}" alt="{$v['photo_caption']}" data-lightbox="image-1" title="{$v['gallery_nazov']}">
+                       <div class="element one three">
+                        <img src="{$basePath.$v['url']}" alt="{$v['photo_caption']}" height="70px" width="70px" id="largeImage">
+                        <div class="pcap">
+                              <h5>{$v['gallery_nazov']}</h5>
+                              <p>{$v['photo_category']}</p>
+                           </div>
+                       </div>
+                        </a>
+                        {/foreach}    
+                        <!-- Add the above used filter names inside div tag. You can add more than one filter names. For image lightbox you need to include "a" tag pointing to image link, along with the class "prettyphoto".-->
+                    </div>
+                     
+                  </div>
+               </div>
+            </div>
+            <!-- Service ends -->
+</body>
+</html>
+{/block}
+{block scripts}
+   
+
+<script src="{$basePath}/view_web/js/jquery.flexslider-min.js"></script>
+<script src="{$basePath}/view_web/js/jquery.isotope.js"></script>
+
+
+<script>
+function swipe() {
+   var largeImage = document.getElementById('largeImage');
+   largeImage.style.display = 'block';
+   largeImage.style.width=200+"px";
+   largeImage.style.height=200+"px";
+   var url=largeImage.getAttribute('src');
+window.open(url,'Image','width=largeImage.stylewidth,height=largeImage.style.height,resizable=1');
+}
+</script>
+
+
+<script src="{$basePath}/view_web/js/lightbox-2.6.min.js"></script>
+<link href="{$basePath}/view_web/css/lightbox.css" rel="stylesheet" />
+
+
+<script src="{$basePath}/view_web/js/custom.js"></script>
+<script type="text/javascript">
+$( document ).ready(function() {
+$(".lb-image").css( "max-width", "100%" );
+});
+/* Isotope */
+var $container = $('#portfolio');
+// initialize isotope
+$container.isotope({
+  // options...
+});
+</script>
+{/block}

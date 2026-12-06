@@ -1,0 +1,259 @@
+{block title}
+    {_'Edituj stránku'}
+{/block}
+
+{block content}
+<!-- Hlavný formulár úpravy stránky -->
+{form mojPrvyForm}
+    <div n:if="$form->hasErrors()" class="alert alert-danger">
+        <ul class="mb-0">
+            <li n:foreach="$form->errors as $error">{$error}</li>
+        </ul>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0 fw-semibold">{_'Edituj stránku'}</h5>
+
+            <!-- Tlačidlo na otvorenie multimédií -->
+            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#mediaModal">
+                {_'Multimédiá / Pridať súbor'}
+            </button>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    {label nazov, class => 'form-label fw-bold' /}
+                    {input nazov, class => 'form-control'}
+                </div>
+                <div class="col-md-4 mb-3">
+                    {label autor, class => 'form-label fw-bold' /}
+                    {input autor, class => 'form-control bg-light'}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {label id_kat, class => 'form-label fw-bold' /}
+                    {input id_kat, class => 'form-select'}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {label viditelnost, class => 'form-label fw-bold' /}
+                    {input viditelnost, class => 'form-select'}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    {label text, class => 'form-label fw-bold mb-0' /}
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#mediaModal">
+                        {_'Pridať súbor'}
+                    </button>
+                </div>
+                {input text, class => 'form-control'}
+            </div>
+        </div>
+
+        <!-- Spodná lišta s tlačidlami -->
+        <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="d-flex gap-2">
+                <a n:href="Stranka:default" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="20" height="20">
+                    <span>{_'Späť'}</span>
+                </a>
+                <button type="button" class="btn btn-outline-warning reset_form d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_delete.png" alt="Vyčistiť" width="20" height="20">
+                    <span>{_'Vyčistiť'}</span>
+                </button>
+            </div>
+
+            {input send, class => 'btn btn-primary px-4'}
+        </div>
+    </div>
+{/form}
+<!-- Bootstrap 5 Modal pre multimédiá -->
+<div class="modal fade" id="mediaModal" tabindex="-1" aria-labelledby="mediaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediaModalLabel">{_'Multimédiá a súbory'}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Upload nových súborov -->
+                <div class="mb-3 p-3 bg-light rounded border">
+                    {form uploadfilesForm}
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-9">
+                                {label subor, class => 'form-label fw-bold' /}
+                                {input subor, class => 'form-control'}
+                            </div>
+                            <div class="col-md-3">
+                                {input upload, class => 'btn btn-primary w-100'}
+                            </div>
+                        </div>
+                    {/form}
+                </div>
+
+                <!-- Záložky typov súborov (Bootstrap 5) -->
+                <ul class="nav nav-tabs mb-3" id="mediaTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="jpg-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-1" type="button" role="tab">{_'JPG'}</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="rar-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-2" type="button" role="tab">{_'RAR'}</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pdf-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-3" type="button" role="tab">{_'PDF'}</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="vsetko-tab" data-bs-toggle="tab" data-bs-target="#media-tabs-4" type="button" role="tab">{_'Všetko'}</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="mediaTabsContent">
+                    <!-- JPG -->
+                    <div class="tab-pane fade show active" id="media-tabs-1" role="tabpanel">
+                        <div class="list-group" style="max-height: 350px; overflow-y: auto;">
+                            <div n:ifset="$jpg" n:foreach="$jpg as $jpgf" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/admin-assets/images/{$jpgf['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$jpgf['file']}</span>
+                                </div>
+                                <a href="{$jpgf['file']}" class="btn btn-sm btn-outline-success pridanie">{_'Vložiť obrázok'}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAR -->
+                    <div class="tab-pane fade" id="media-tabs-2" role="tabpanel">
+                        <div class="list-group" style="max-height: 350px; overflow-y: auto;">
+                            <div n:ifset="$rar" n:foreach="$rar as $rarf" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/admin-assets/images/{$rarf['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$rarf['file']}</span>
+                                </div>
+                                <a href="{$rarf['file']}" class="btn btn-sm btn-outline-primary pridaniesuboru">{_'Vložiť odkaz'}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PDF -->
+                    <div class="tab-pane fade" id="media-tabs-3" role="tabpanel">
+                        <div class="list-group" style="max-height: 350px; overflow-y: auto;">
+                            <div n:ifset="$pdf" n:foreach="$pdf as $pdff" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/admin-assets/images/{$pdff['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$pdff['file']}</span>
+                                </div>
+                                <a href="{$pdff['file']}" class="btn btn-sm btn-outline-primary pridaniesuboru">{_'Vložiť odkaz'}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Všetko s vyhľadávaním -->
+                    <div class="tab-pane fade" id="media-tabs-4" role="tabpanel">
+                        <div class="mb-2">
+                            <input type="text" id="search-criteria" class="form-control" placeholder="{_'Vyhľadávanie súboru...'}">
+                        </div>
+                        <div class="list-group friends" style="max-height: 320px; overflow-y: auto;">
+                            <div n:ifset="$vsetko" n:foreach="$vsetko as $vsetkof" class="list-group-item d-flex justify-content-between align-items-center friend_holder" id="{$vsetkof['file']}">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img src="{$basePath}/admin-assets/images/{$vsetkof['obr']}" alt="" width="24" height="24">
+                                    <span class="text-truncate">{$vsetkof['file']}</span>
+                                </div>
+                                <a href="{$vsetkof['file']}" class="btn btn-sm btn-outline-primary pridaniesuboru">{_'Vložiť odkaz'}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{_'Zavrieť'}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}
+
+{block scripts}
+{include parent}
+<script src="{$basePath}/admin-assets/ckeditor2/ckeditor.js"></script>
+<script>
+    var basePath = {$basePath};
+    var uploadUrl = {link uploadImage!};
+
+    var editorTarget = document.getElementById('editor1') ? 'editor1' : 'text';
+    var editorText = CKEDITOR.replace(editorTarget, {
+        extraPlugins: 'uploadimage',
+        uploadUrl: uploadUrl,
+        filebrowserImageUploadUrl: uploadUrl,
+        filebrowserUploadMethod: 'xhr',
+        versionCheck: false,
+        height: 340
+    });
+
+    function vlozDoEditora(html) {
+        if (CKEDITOR.currentInstance) {
+            CKEDITOR.currentInstance.insertHtml(html);
+        } else {
+            editorText.insertHtml(html);
+        }
+        var modalEl = document.getElementById('mediaModal');
+        if (modalEl && typeof bootstrap !== 'undefined') {
+            var modalInstance = bootstrap.Modal.getInstance(modalEl);
+            if (modalInstance) {
+                modalInstance.hide();
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.pridanie').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var file = this.getAttribute('href');
+                vlozDoEditora('<img src="' + basePath + '/data/subory/' + file + '" alt="' + file + '" class="img-fluid">');
+            });
+        });
+
+        document.querySelectorAll('.pridaniesuboru').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var file = this.getAttribute('href');
+                vlozDoEditora('<a href="' + basePath + '/data/subory/' + file + '" target="_blank">' + file + '</a>');
+            });
+        });
+
+        var searchInput = document.getElementById('search-criteria');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                var query = this.value.toLowerCase().trim();
+                document.querySelectorAll('.friends .friend_holder').forEach(function(item) {
+                    var fileName = (item.getAttribute('id') || '').toLowerCase();
+                    item.classList.toggle('d-none', !fileName.includes(query));
+                });
+            });
+        }
+
+        document.querySelectorAll('.reset_form').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                var form = this.closest('form');
+                if (!form) return;
+
+                form.querySelectorAll('input:not([type="hidden"]):not([readonly]), select, textarea').forEach(function(el) {
+                    if (el.type === 'checkbox' || el.type === 'radio') {
+                        el.checked = false;
+                    } else {
+                        el.value = '';
+                    }
+                });
+
+                editorText.setData('');
+            });
+        });
+    });
+</script>
+{/block}

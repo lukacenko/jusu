@@ -1,0 +1,13 @@
+    .divlabelbackground{
+        text-align: center;
+        margin-top: 10px;
+    }
+    .submit_left {
+        float: left;
+        width: 200px;
+    }
+
+    .submit_right {
+        float: right;
+        width: 200px;
+    }

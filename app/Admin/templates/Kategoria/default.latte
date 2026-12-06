@@ -1,0 +1,56 @@
+{block title}
+{_" Prehľad článkov "}
+{/block}
+{block head}
+ <!--link rel="stylesheet" href="{$basePath}/road_web/grido/css/bootstrap.min.css">
+ <link rel="stylesheet" href="{$basePath}/road_web/grido/css/style.css">
+ <link rel="stylesheet" href="{$basePath}/road_web/grido/css/bootstrap-theme.min.css">
+ <link rel="stylesheet" href="{$basePath}/road_web/grido/css/datepicker.css">
+ <link rel="stylesheet" href="{$basePath}/road_web/grido/css/typeahead.css">
+ <link rel="stylesheet" href="{$basePath}/road_web/grido/css/gh-fork-ribbon.css">
+ <link rel="stylesheet" href="{$basePath}/road_web/grido/grido.css"-->
+<style>
+    body{
+        color: black;    
+    }     
+</style>
+{/block}
+{block content}
+{foreach $flashes as $flash}
+    <div class="flash {$flash->type} success message" style="width:680px; position:relative;">{$flash->message}</div>
+{/foreach}
+<div>
+    &nbsp    
+</div>
+{control grid}
+
+
+
+
+
+
+
+
+
+<div style="float:left;">
+	<a n:href="Homepage:default"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
+</div>
+<div style="float:right;">
+		<a n:href="Kategoria:createnew"><img src="{$basePath}/road_web/images/ikonky/icon_add.png" alt="Pridaj" width="50" height="50" class="edit icon"></i></a>
+</div>
+
+
+{/block}
+
+{block scripts}
+<script language="JavaScript">
+    $(".grid-action-delete").click(function() {
+        return  confirm("Naozaj chcete odstrániť túto položku ?");
+    });
+    function remove_data()
+    {
+        return  confirm("Naozaj chcete odstrániť túto položku ?");
+    }
+</script>
+{/block}
+

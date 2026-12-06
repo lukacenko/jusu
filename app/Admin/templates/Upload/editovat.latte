@@ -1,0 +1,72 @@
+{block content}
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h5 class="mb-0">{_"Úprava fotografií v galérii"}</h5>
+    </div>
+
+    <div class="card-body">
+        {form upravaForm}
+            <!-- Mriežka fotografií (Bootstrap 5 + zachované ID pre sortable) -->
+            <div id="menu-pages" class="row g-3">
+                <div n:foreach="$data_pre_form as $v" class="col-6 col-sm-4 col-md-3 col-lg-2" id="page_{$v['id']}">
+                    <div class="card h-100 shadow-sm">
+                        <img src="{$basePath}{$v['url']}" class="card-img-top" alt="{$v['photo_caption']}" style="height: 130px; object-fit: cover; cursor: grab;">
+                        
+                        <div class="card-body p-2 d-flex flex-column justify-content-between">
+                            <div class="mb-2">
+                                {input $v['id'], class => 'form-control form-control-sm', placeholder => 'Popis fotky'}
+                            </div>
+                            
+                            <div class="text-end">
+                                <a n:href="Upload:deletefoto, $v['id']" onclick="return remove_data();" class="btn btn-sm btn-outline-danger w-100" title="{_'Vymazať fotku'}">
+                                    {_"Vymazať"}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div n:if="empty($data_pre_form)" class="col-12 text-center text-muted py-4">
+                    {_"V tejto galérii zatiaľ nie sú žiadne fotografie."}
+                </div>
+            </div>
+
+            <!-- Spodné tlačidlá (Späť a Uložiť) -->
+            <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <a n:href="Upload:zoznam" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="24" height="24">
+                    <span>{_"Späť"}</span>
+                </a>
+
+                {input upload, class => 'btn btn-primary px-4'}
+            </div>
+        {/form}
+    </div>
+</div>
+{/block}
+
+{block scripts}
+{include parent}
+<script>
+    var baseUrl = {$basePath};
+    var confirmDeleteText = {_"Naozaj chcete odstrániť túto položku?"};
+</script>
+<script n:syntax="off">
+    function remove_data() {
+        return confirm(confirmDeleteText);
+    }
+
+    $(document).ready(function() {
+        if ($.fn.sortable) {
+            $("#menu-pages").sortable({
+                update: function(event, ui) {
+                    $.post(baseUrl + "/road_web/ajax_galeria.php", {
+                        type: "orderPages",
+                        pages: $('#menu-pages').sortable('serialize')
+                    });
+                }
+            });
+        }
+    });
+</script>
+{/block}

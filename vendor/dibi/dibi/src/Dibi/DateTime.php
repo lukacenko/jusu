@@ -1,0 +1,32 @@
+<?php declare(strict_types=1);
+
+/**
+ * This file is part of the Dibi, smart database abstraction layer (https://dibi.deegee.dev)
+ * Copyright (c) 2005 David Grudl (https://davidgrudl.com)
+ */
+
+namespace Dibi;
+
+
+/**
+ * DateTime.
+ */
+class DateTime extends \DateTimeImmutable
+{
+	public function __construct(string|int $time = 'now', ?\DateTimeZone $timezone = null)
+	{
+		$timezone ??= new \DateTimeZone(date_default_timezone_get());
+		if (is_numeric($time)) {
+			$tmp = (new self('@' . $time))->setTimezone($timezone);
+			parent::__construct($tmp->format('Y-m-d H:i:s.u'), $tmp->getTimezone());
+		} else {
+			parent::__construct($time, $timezone);
+		}
+	}
+
+
+	public function __toString(): string
+	{
+		return $this->format('Y-m-d H:i:s.u');
+	}
+}

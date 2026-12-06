@@ -1,0 +1,52 @@
+{block head}
+{/block}
+
+{block content}
+<div class="col-md-8">
+
+    <h1 class="my-4">
+        {foreach $strankaNazov as $k => $v}
+            {$v['nazov']}
+        {/foreach}
+    </h1>
+
+    {* Vypíše HTML obsah premennej $text *}
+    {$text|noescape}
+
+    <!-- Blog Post -->
+    {foreach $clanky as $k => $v}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="card-title">
+                    {if $v['text'] == ""}
+                        {$v['nazov']}
+                    {else}
+                        <u><a n:href="Clanky:detail, $v['id']">{$v['nazov']}</a></u>
+                    {/if}
+                </h2>
+
+                {* Opravené zo starého {!$v['hlavicka']} na |noescape *}
+                <div class="card-text">{$v['hlavicka']|noescape}</div>
+
+                {if $v['text'] !== ''}
+                    <a n:href="Clanky:detail, $v['id']" class="btn btn-primary mt-2">Čítaj viac</a>
+                {/if}
+            </div>
+            <div class="card-footer text-muted">
+                Posted on {$v['cas']} by {$v['autor']}
+                <img src="{$basePath}/view_web/img/statistics.png" style="width:25px; height:25px; display:inline">
+                <b>Návštevnosť:</b> {$v['pocitadlo']}x
+            </div>
+        </div>
+    {/foreach}
+
+    <!-- Pagination -->
+    <ul class="pagination justify-content-center mb-4">
+        {control paginator}
+    </ul>
+
+</div>
+{/block}
+
+{block scripts}
+{/block}

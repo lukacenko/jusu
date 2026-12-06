@@ -1,0 +1,67 @@
+{block title}
+    {_" Pridanie nového použivateľa "}
+{/block}
+
+{block content}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">{_"Pridanie nového používateľa"}</h5>
+            </div>
+            <div class="card-body">
+                {form pridajPouzivatelaForm}
+                    <!-- Zobrazenie prípadných chýb formulára (napr. duplicitný login) -->
+                    <div n:if="$form->hasErrors()" class="alert alert-danger">
+                        <ul class="mb-0">
+                            <li n:foreach="$form->errors as $error">{$error}</li>
+                        </ul>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {label name, class => 'form-label fw-bold' /}
+                            {input name}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            {label priezvisko, class => 'form-label fw-bold' /}
+                            {input priezvisko}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {label opravnenie, class => 'form-label fw-bold' /}
+                        {input opravnenie}
+                    </div>
+
+                    <div class="mb-3">
+                        {label email, class => 'form-label fw-bold' /}
+                        {input email}
+                    </div>
+
+                    <div class="mb-3">
+                        {label username, class => 'form-label fw-bold' /}
+                        {input username}
+                    </div>
+
+                    <div class="mb-3">
+                        {label password, class => 'form-label fw-bold' /}
+                        {input password}
+                        <div class="form-text">{_"Minimálne 8 znakov"}</div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-between align-items-center">
+                        <a n:href="Sprava:default" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                            <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="20" height="20">
+                            <span>{_"Späť"}</span>
+                        </a>
+
+                        {input send, class => 'btn btn-primary px-4'}
+                    </div>
+                {/form}
+            </div>
+        </div>
+    </div>
+</div>
+{/block}

@@ -1,0 +1,168 @@
+{block title}{_"Multimédiá"}{/block}
+
+{block content}
+<div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+    <h4 class="fw-bold text-dark mb-0">{_"Správa multimédií"}</h4>
+    <a n:href="Homepage:default" class="btn btn-outline-secondary btn-sm">
+        &larr; {_"Späť na prehľad"}
+    </a>
+</div>
+
+<!-- Formulár na nahrávanie súborov -->
+<div class="card bg-light border-0 mb-4">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">{_"Nahrať nové súbory"}</h6>
+        {control uploadfilesForm}
+    </div>
+</div>
+
+<!-- Navigačné záložky (Bootstrap 5 Tabs) -->
+<ul class="nav nav-tabs" id="multimediaTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-semibold" id="jpg-tab" data-bs-toggle="tab" data-bs-target="#tabs-1" type="button" role="tab">
+            {_"JPG"} <span class="badge bg-secondary ms-1">{isset($jpg) ? count($jpg) : 0}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="rar-tab" data-bs-toggle="tab" data-bs-target="#tabs-2" type="button" role="tab">
+            {_"RAR / ZIP"} <span class="badge bg-secondary ms-1">{isset($rar) ? count($rar) : 0}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="pdf-tab" data-bs-toggle="tab" data-bs-target="#tabs-3" type="button" role="tab">
+            {_"PDF"} <span class="badge bg-secondary ms-1">{isset($pdf) ? count($pdf) : 0}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="all-tab" data-bs-toggle="tab" data-bs-target="#tabs-4" type="button" role="tab">
+            {_"Všetko"} <span class="badge bg-primary ms-1">{isset($vsetko) ? count($vsetko) : 0}</span>
+        </button>
+    </li>
+</ul>
+
+<!-- Obsah záložiek -->
+<div class="tab-content border border-top-0 rounded-bottom bg-white p-3" id="multimediaTabsContent">
+
+    <!-- 1. JPG -->
+    <div class="tab-pane fade show active" id="tabs-1" role="tabpanel">
+        <div style="max-height: 450px; overflow-y: auto;">
+            {if !empty($jpg)}
+                <ul class="list-group list-group-flush">
+                    {foreach $jpg as $jpgf}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <img src="{$basePath}/admin-assets/images/{$jpgf['obr']}" alt="" class="me-3" style="width: 28px; height: 28px; object-fit: contain;">
+                                <a href="{$basePath}/data/subory/{$jpgf['file']}" target="_blank" class="text-decoration-none text-dark fw-medium">
+                                    {$jpgf['file']}
+                                </a>
+                            </div>
+                            <a n:href="Multimedia:deletesubor, $jpgf['file']" class="btn btn-sm btn-outline-danger" onclick="return confirm('Naozaj chcete vymazať tento súbor?');">
+                                {_"Zmazať"}
+                            </a>
+                        </li>
+                    {/foreach}
+                </ul>
+            {else}
+                <p class="text-muted text-center my-4">{_"Žiadne JPG súbory."}</p>
+            {/if}
+        </div>
+    </div>
+
+    <!-- 2. RAR / ZIP -->
+    <div class="tab-pane fade" id="tabs-2" role="tabpanel">
+        <div style="max-height: 450px; overflow-y: auto;">
+            {if !empty($rar)}
+                <ul class="list-group list-group-flush">
+                    {foreach $rar as $rarf}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <img src="{$basePath}/admin-assets/images/{$rarf['obr']}" alt="" class="me-3" style="width: 28px; height: 28px; object-fit: contain;">
+                                <a href="{$basePath}/data/subory/{$rarf['file']}" target="_blank" class="text-decoration-none text-dark fw-medium">
+                                    {$rarf['file']}
+                                </a>
+                            </div>
+                            <a n:href="Multimedia:deletesubor, $rarf['file']" class="btn btn-sm btn-outline-danger" onclick="return confirm('Naozaj chcete vymazať tento súbor?');">
+                                {_"Zmazať"}
+                            </a>
+                        </li>
+                    {/foreach}
+                </ul>
+            {else}
+                <p class="text-muted text-center my-4">{_"Žiadne RAR/ZIP archívy."}</p>
+            {/if}
+        </div>
+    </div>
+
+    <!-- 3. PDF -->
+    <div class="tab-pane fade" id="tabs-3" role="tabpanel">
+        <div style="max-height: 450px; overflow-y: auto;">
+            {if !empty($pdf)}
+                <ul class="list-group list-group-flush">
+                    {foreach $pdf as $pdff}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <img src="{$basePath}/admin-assets/images/{$pdff['obr']}" alt="" class="me-3" style="width: 28px; height: 28px; object-fit: contain;">
+                                <a href="{$basePath}/data/subory/{$pdff['file']}" target="_blank" class="text-decoration-none text-dark fw-medium">
+                                    {$pdff['file']}
+                                </a>
+                            </div>
+                            <a n:href="Multimedia:deletesubor, $pdff['file']" class="btn btn-sm btn-outline-danger" onclick="return confirm('Naozaj chcete vymazať tento súbor?');">
+                                {_"Zmazať"}
+                            </a>
+                        </li>
+                    {/foreach}
+                </ul>
+            {else}
+                <p class="text-muted text-center my-4">{_"Žiadne PDF dokumenty."}</p>
+            {/if}
+        </div>
+    </div>
+
+    <!-- 4. Všetko + Vyhľadávanie -->
+    <div class="tab-pane fade" id="tabs-4" role="tabpanel">
+        <div class="mb-3">
+            <input type="text" id="search-criteria" class="form-control" placeholder="{_'Hľadať podľa názvu súboru...'}">
+        </div>
+        <div style="max-height: 450px; overflow-y: auto;">
+            {if !empty($vsetko)}
+                <ul class="list-group list-group-flush friends">
+                    {foreach $vsetko as $vsetkof}
+                        <li class="list-group-item d-flex justify-content-between align-items-center friend_holder" data-filename="{$vsetkof['file']}">
+                            <div class="d-flex align-items-center">
+                                <img src="{$basePath}/admin-assets/images/{$vsetkof['obr']}" alt="" class="me-3" style="width: 28px; height: 28px; object-fit: contain;">
+                                <a href="{$basePath}/data/subory/{$vsetkof['file']}" target="_blank" class="text-decoration-none text-dark fw-medium">
+                                    {$vsetkof['file']}
+                                </a>
+                            </div>
+                            <a n:href="Multimedia:deletesubor, $vsetkof['file']" class="btn btn-sm btn-outline-danger" onclick="return confirm('Naozaj chcete vymazať tento súbor?');">
+                                {_"Zmazať"}
+                            </a>
+                        </li>
+                    {/foreach}
+                </ul>
+            {else}
+                <p class="text-muted text-center my-4">{_"Priečinok je zatiaľ prázdny."}</p>
+            {/if}
+        </div>
+    </div>
+
+</div>
+{/block}
+
+{block scripts}
+<script>
+$(document).ready(function() {
+    $("#search-criteria").on("keyup", function() {
+        var val = $(this).val().toLowerCase();
+        $(".friends .friend_holder").each(function() {
+            var name = ($(this).attr("data-filename") || "").toLowerCase();
+            if (name.indexOf(val) > -1) {
+                $(this).removeClass("d-none").addClass("d-flex");
+            } else {
+                $(this).removeClass("d-flex").addClass("d-none");
+            }
+        });
+    });
+});
+</script>
+{/block}

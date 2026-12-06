@@ -1,0 +1,10 @@
+dibi:
+	driver: mysqli
+	host: 127.0.0.1 
+	username: root
+	password: ''
+	database: phpmyadmin  # Zmeňte z 'phpmyadmin' na názov databázy vášho webu
+	lazy: true
+	profiler: true
+	result:
+		formatDateTime: 'H:i d.m.Y'

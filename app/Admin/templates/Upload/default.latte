@@ -1,0 +1,123 @@
+{block head}
+<style>
+
+
+    .divlabelbackground{
+        text-align: center;
+        margin-top: 10px;
+    }
+    .submit_left {
+        float: left;
+        width: 200px;
+    }
+
+    .submit_right {
+        float: right;
+        width: 200px;
+    }
+</style>
+{/block}
+{block scripts}
+<!--script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
+<script src="//code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+<script type="text/javascript" src="{$basePath}/js/jquery.form.js"></script-->
+<script>
+    $(document).ready(function() {
+        var f = $('form');
+        var l = $('#loader'); // loder.gif image
+        var b = $('#button'); // upload button
+        var p = $('#preview'); // preview area
+
+        b.click(function() {
+            // implement with ajaxForm Plugin
+            f.ajaxForm({
+                beforeSend: function() {
+                    l.show();
+                    b.attr('disabled', 'disabled');
+                    p.fadeOut();
+                },
+                success: function(e) {
+                    l.hide();
+                    f.resetForm();
+                    b.removeAttr('disabled');
+                    p.html(e).fadeIn();
+                },
+                error: function(e) {
+                    b.removeAttr('disabled');
+                    p.html(e).fadeIn();
+                }
+            });
+        });
+    });
+
+    $(function() {
+        $("#dialog").dialog({
+            autoOpen: false,
+            show: {
+                effect: "blind",
+                duration: 1000
+            },
+            hide: {
+                effect: "explode",
+                duration: 1000
+            }
+        });
+        $("#opener").click(function(e) {
+            e.preventDefault();
+            $("#dialog").dialog("open");
+        });
+    });
+</script>
+{/block}
+{block content}
+<img style="display:none" id="loader" src="{$basePath}/images/loader.gif" alt="Loading...." title="Loading...." />
+
+{form xmlForm}
+    <div class="pair">
+        <div class="editacia_clanku" style="margin-left:auto;margin-right:auto; width:400px;">
+            <table cellspacing="1" cellpadding="3" >
+                <tbody>
+                    <tr class="stred_riadok">
+                        <td><strong>{label gallery_nazov /}</strong></td>
+                        <td>
+                            {input gallery_nazov}                   
+                        </td>
+                    </tr>
+                    <tr class="stred_riadok">
+                        <td><strong>{label photo_category /}</strong></td>
+                        <td>
+                            {input photo_category}                   
+                            <button id="opener">{_" Pridať novú kategoriu "}</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>{label img /}</strong></td>
+                        <td>
+                            {input img}                
+                        </td>
+                    </tr>
+                </tbody></table>
+        </div>   
+        <div class="pair">
+            <div class="divlabelbackground">
+                <div class="submit_left">
+                    <a n:href="Upload:zoznam"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
+                    <a href="#"><img src="{$basePath}/road_web/images/ikonky/icon_delete.png" alt="Pridaj" width="50" height="50" class="delete icon"></a>
+                </div>
+                <div class="submit_right">
+                    {input upload}    
+                </div>
+            </div>
+        </div>
+    </div>
+{/form}
+
+
+<div id="dialog" title="Pridat novu kategoriu" style="displey:none;">
+    {control pridajKategoriuForm}
+</div>
+
+
+<div id="preview" style="display:none"></div>
+
+{/block}

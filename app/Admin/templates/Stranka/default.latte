@@ -1,0 +1,59 @@
+{block title}
+    {_'Prehľad stránok'}
+{/block}
+
+{block content}
+<div class="container-fluid py-3">
+    <!-- Flash správy v Bootstrap 5 štýle -->
+    {foreach $flashes as $flash}
+        <div class="alert alert-{$flash->type === 'error' ? 'danger' : ($flash->type ?: 'success')} alert-dismissible fade show" role="alert">
+            {$flash->message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Zavrieť"></button>
+        </div>
+    {/foreach}
+
+    <div class="card shadow-sm">
+        <!-- Horná lišta s nadpisom a tlačidlami -->
+        <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0 fw-semibold">{_'Prehľad stránok'}</h5>
+
+            <div class="d-flex gap-2">
+                <a n:href="Homepage:default" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="18" height="18">
+                    <span>{_'Späť'}</span>
+                </a>
+                <a n:href="Stranka:pridaj" class="btn btn-primary d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_add.png" alt="Pridať" width="18" height="18">
+                    <span>{_'Pridať stránku'}</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tabuľka / Grid -->
+        <div class="card-body">
+            <div class="table-responsive">
+                {control grid}
+            </div>
+        </div>
+    </div>
+</div>
+{/block}
+
+{block scripts}
+<script>
+    // Event delegation funguje aj po AJAX prekreslení Datagridu
+    document.addEventListener('click', function(e) {
+        const deleteBtn = e.target.closest('.grid-action-delete');
+        if (deleteBtn) {
+            if (!confirm('Naozaj chcete odstrániť túto položku?')) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+            }
+        }
+    });
+
+    function remove_data() {
+        return confirm('Naozaj chcete odstrániť túto položku?');
+    }
+</script>
+{/block}

@@ -1,0 +1,49 @@
+{block content}
+            <div class="portfolio">
+               <div class="row">
+                  <div class="span12">
+                  
+                     <!-- Portfolio hero -->
+                     <div class="hero">
+                        <!-- Title. Don't forget the <span> tag -->
+                        <h3><span>Galéria</span></h3>
+                        <!-- para -->
+                     </div>
+                     <!-- Portfolio -->
+                    <div id="portfolio">
+                       {foreach $zoznamgalerii as $k=>$v}
+                       <div class="element one three">
+                        <a n:href="Galeria:zobraz, $v['photo_category']">
+                        <img src="{$basePath}/{$v['url']}" alt="galeria" style="width:130px; height:150px"> 
+                           <div class="pcap">
+                              <h5>{$v['gallery_nazov']}</h5>
+                              <p>{$v['photo_category']}</p>
+                           </div>
+                       </a>
+                       </div>
+                        {/foreach}    
+                    </div>
+                     
+                  </div>
+               </div>
+            </div>
+
+{/block}
+{block scripts}
+<script src="{$basePath}/view_web/js/jquery.js"></script>
+<script src="{$basePath}/view_web/js/bootstrap.js"></script>
+<script src="{$basePath}/view_web/js/jquery.flexslider-min.js"></script>
+<script src="{$basePath}/view_web/js/jquery.isotope.js"></script>
+<script src="{$basePath}/view_web/js/jquery.prettyPhoto.js"></script>
+<script src="{$basePath}/view_web/js/filter.js"></script>
+
+<script src="{$basePath}/view_web/js/custom.js"></script>
+<script type="text/javascript">
+/* Isotope */
+var $container = $('#portfolio');
+// initialize isotope
+$container.isotope({
+  // options...
+});
+</script>
+{/block}

@@ -1,0 +1,51 @@
+{block title}
+Menu stránky
+{/block}
+{block head}
+<style type="text/css">
+    #menu-pages{
+        margin-left: auto;
+        margin-right: auto;
+        width:250px;
+        color:black;
+    }
+</style>
+
+{/block}
+{block content}
+<div id="menu-pages">
+    {foreach $list as $i=>$row}
+        <div style=" width:150px;"class="row" id="page_{$row['id']}">
+            <table class="ui collapsing table segment">
+                <thead></thead>
+                <tbody>
+                    <tr>
+                        <td>{$row['id']}</td>
+                        <td>{$row['nazov']}</td>
+                        <td>{$row['datum']}</td>
+                        <td>{$row['viditelnost'] == 1 ? 'áno' : 'nie'}</td>
+                        <td><a n:href="Stranka:editovat ,$row['id']"><i class="edit icon"></i></a> </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    {/foreach}
+</div>
+<div style="float:left;">
+		<a n:href="Homepage:default"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
+</div>
+{/block}
+{block scripts}
+<script>
+var url = {$basePath};
+</script>
+<script n:syntax="off">
+    $(document).ready(function() {
+        $("#menu-pages").sortable({
+            update: function(event, ui) {
+                $.post(url+"/road_web/ajax.php", {type: "orderPages", pages: $('#menu-pages').sortable('serialize')});
+            }
+        });
+    });
+</script>
+{/block}

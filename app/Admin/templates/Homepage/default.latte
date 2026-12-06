@@ -1,0 +1,243 @@
+{block title}
+Homepage JUSU RS
+{/block}
+
+{block head}
+<style>
+    .admin-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 18px 10px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        background-color: #ffffff;
+        color: #333333;
+        text-decoration: none;
+        height: 100%;
+        transition: all 0.2s ease-in-out;
+    }
+    .admin-tile:hover {
+        background-color: #f8f9fa;
+        border-color: #0d6efd;
+        color: #0d6efd;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .admin-tile img {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 10px;
+    }
+    .admin-tile h6 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+</style>
+{/block}
+
+{block content}
+<h4 class="mb-4 fw-bold text-dark border-bottom pb-2">{_"Menu Admina"}</h4>
+
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 mb-5">
+    <div class="col">
+        <a n:href="Clanky:createnew" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-article-add.png" alt="">
+            <h6>{_"Nový článok"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Clanky:prehlad" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-category.png" alt="">
+            <h6>{_"Prehľad článkov"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Stranka:pridaj" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-article-add.png" alt="">
+            <h6>{_"Nová stránka"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Stranka:" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-category.png" alt="">
+            <h6>{_"Prehľad stránok"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Stranka:menu" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-themes.png" alt="">
+            <h6>{_"Menu nastavenia"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Sprava:" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-user.png" alt="">
+            <h6>{_"Prehľad užívateľov"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Sprava:pridaj" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-user-profile.png" alt="">
+            <h6>{_"Pridať užívateľa"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Upload:zoznam" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-media.png" alt="">
+            <h6>{_"Zoznam galérií"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Upload:default" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-menumgr.png" alt="">
+            <h6>{_"Vytvoriť galériu"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Nastavenia:default" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-config.png" alt="">
+            <h6>{_"Nastavenia"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Multimedia:default" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-media.png" alt="">
+            <h6>{_"Multimédiá"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Clanky:createnew" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-menumgr.png" alt="">
+            <h6>{_"Voľné"}</h6>
+        </a>
+    </div>
+    <div class="col">
+        <a n:href="Clanky:createnew" class="admin-tile">
+            <img src="{$basePath}/admin-assets/images/ikonky/icon-48-user-profile.png" alt="">
+            <h6>{_"Informácie o RS"}</h6>
+        </a>
+    </div>
+</div>
+<h5 class="mb-3 fw-bold text-secondary">{_"Rýchly prehľad systému"}</h5>
+
+<!-- Navigačné záložky (Tabs) -->
+<ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-semibold" id="articles-tab" data-bs-toggle="tab" data-bs-target="#tab-articles" type="button" role="tab">
+            {_"Najnovší článok"}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="pages-tab" data-bs-toggle="tab" data-bs-target="#tab-pages" type="button" role="tab">
+            {_"Najnovšia stránka"}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="users-tab" data-bs-toggle="tab" data-bs-target="#tab-users" type="button" role="tab">
+            {_"Najnovší užívateľ"}
+        </button>
+    </li>
+</ul>
+
+<!-- Obsah jednotlivých záložiek -->
+<div class="tab-content border border-top-0 rounded-bottom bg-white p-0" id="dashboardTabsContent">
+
+    <!-- 1. Záložka: Najnovší článok -->
+    <div class="tab-pane fade show active" id="tab-articles" role="tabpanel">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>{_"Čas"}</th>
+                        <th>{_"Autor"}</th>
+                        <th>{_"Sekcia"}</th>
+                        <th>{_"Názov"}</th>
+                        <th class="text-end">{_"Možnosti"}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {foreach $test as $k => $v}
+                        <tr>
+                            <td class="text-nowrap small text-muted">{$v['cas']}</td>
+                            <td>{$v['autor']}</td>
+                            <td><span class="badge bg-secondary">{$v['sekcia']}</span></td>
+                            <td class="fw-medium">{$v['nazov']}</td>
+                            <td class="text-end text-nowrap">
+                                <a n:href="Clanky:editovat, $v['id']" class="btn btn-sm btn-outline-primary">{_"Upraviť"}</a>
+                                <a n:href="Clanky:delete, $v['id']" class="btn btn-sm btn-outline-danger" onclick="return confirm('Naozaj zmazať?');">{_"Zmazať"}</a>
+                            </td>
+                        </tr>
+                    {/foreach}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 2. Záložka: Najnovšia stránka -->
+    <div class="tab-pane fade" id="tab-pages" role="tabpanel">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>{_"Čas"}</th>
+                        <th>{_"Autor"}</th>
+                        <th>{_"Sekcia"}</th>
+                        <th>{_"Viditeľné"}</th>
+                        <th class="text-end">{_"Možnosti"}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {foreach $stranky as $k => $v}
+                        <tr>
+                            <td class="text-nowrap small text-muted">{$v['datum']}</td>
+                            <td>{$v['autor']}</td>
+                            <td class="fw-medium">{$v['nazov']}</td>
+                            <td>
+                                {if $v['viditelnost']}
+                                    <span class="badge bg-success">{_"Áno"}</span>
+                                {else}
+                                    <span class="badge bg-secondary">{_"Nie"}</span>
+                                {/if}
+                            </td>
+                            <td class="text-end">
+                                <a n:href="Stranka:editovat, $v['id']" class="btn btn-sm btn-outline-primary">{_"Upraviť"}</a>
+                            </td>
+                        </tr>
+                    {/foreach}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3. Záložka: Najnovší užívateľ -->
+    <div class="tab-pane fade" id="tab-users" role="tabpanel">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>{_"User"}</th>
+                        <th>{_"Name"}</th>
+                        <th>{_"Priezvisko"}</th>
+                        <th>{_"E-mail"}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {foreach $autor as $k => $v}
+                        <tr>
+                            <td class="fw-semibold">{$v['username']}</td>
+                            <td>{$v['name']}</td>
+                            <td>{$v['priezvisko']}</td>
+                            <td><a href="mailto:{$v['email']}" class="text-decoration-none">{$v['email']}</a></td>
+                        </tr>
+                    {/foreach}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{/block}

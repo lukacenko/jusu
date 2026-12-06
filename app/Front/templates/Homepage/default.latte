@@ -1,0 +1,161 @@
+{block head}
+<style>
+    .article-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background-color: #ffffff;
+    }
+    .article-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+    .article-title a {
+        color: #1e293b;
+        text-decoration: none;
+        transition: color 0.15s ease;
+    }
+    .article-title a:hover {
+        color: #0d6efd;
+    }
+    .article-meta {
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+    .article-excerpt {
+        color: #475569;
+        line-height: 1.65;
+    }
+
+               
+
+
+/* Celý box okolo paginátora */
+.modern-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 2rem 0;
+}
+
+/* Vzhľad všetkých tlačidiel (odkazov aj aktuálneho čísla) */
+.modern-pagination a,
+.modern-pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+/* Neaktívne strany (biele tlačidlá s jemným okrajom) */
+.modern-pagination a {
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Efekt po nabehnutí myšou */
+.modern-pagination a:hover {
+    background-color: #0d6efd;
+    color: #ffffff;
+    border-color: #0d6efd;
+    transform: translateY(-2px);
+}
+
+/* Aktuálna strana (modré tlačidlo) */
+.modern-pagination span.current,
+.modern-pagination span:not(.disabled):not(.dots) {
+    background-color: #0d6efd;
+    color: #ffffff;
+    border: 1px solid #0d6efd;
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+}
+
+/* Neaktívne "Previous" na 1. strane (šedé) */
+.modern-pagination span.disabled {
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    border: 1px solid #e2e8f0;
+}
+</style>
+{/block}
+
+{block content}
+<div class="col-md-8">
+
+    <div class="d-flex align-items-center justify-content-between my-4 pb-2 border-bottom">
+        <h1 class="h3 font-weight-bold mb-0 text-dark">Najnovšie články</h1>
+        <span class="badge badge-light text-muted border px-2 py-1">Osobný blog</span>
+    </div>
+
+    <!-- Výpis článkov -->
+    {foreach $clanky as $k => $v}
+        <article class="card article-card mb-4">
+            <div class="card-body p-4">
+                
+                <!-- Horná lišta s dátumom, autorom a návštevnosťou -->
+                <div class="article-meta d-flex flex-wrap align-items-center justify-content-between mb-2">
+                    <div>
+                        <span>📅 {$v['cas']}</span>
+                        <span class="mx-2">•</span>
+                        <span>✍️ {$v['autor']}</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <img src="{$basePath}/front/img/statistics.png" alt="Štatistika" style="width:18px; height:18px;" class="mr-1">
+                        <span><strong>{$v['pocitadlo']}x</strong> zobrazené</span>
+                    </div>
+                </div>
+
+                <!-- Hlavný nadpis článku -->
+                <h2 class="card-title h4 font-weight-bold article-title mb-3">
+                    {if $v['text'] == ""}
+                        {$v['nazov']}
+                    {else}
+                        <a n:href="Clanky:detail, $v['id']">{$v['nazov']}</a>
+                    {/if}
+                </h2>
+
+                <!-- Obsah článku: ak nemá detail, zobrazí sa celá hlavička s odkazmi; ak má detail, zobrazí sa čistý skrátený úryvok -->
+                <div class="card-text article-excerpt mb-4">
+                    {$v['hlavicka']|noescape}
+                </div>
+
+                <!-- Tlačidlo na detail (zobrazí sa len vtedy, ak existuje text v detaile) -->
+                {if $v['text'] != ""}
+                    <div class="d-flex justify-content-end border-top pt-3">
+                        <a n:href="Clanky:detail, $v['id']" class="btn btn-primary btn-sm px-4 rounded-pill">
+                            Čítať celý článok &rarr;
+                        </a>
+                    </div>
+                {/if}
+
+            </div>
+        </article>
+    {/foreach}
+
+    <!-- Stránkovanie -->
+    <nav aria-label="Stránkovanie článkov" class="my-5">
+<div class="modern-pagination">
+        
+            {control paginator}
+ </div>
+        
+    </nav>
+
+</div>
+{/block}
+
+{block scripts}
+{/block}
+
+	

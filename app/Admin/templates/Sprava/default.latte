@@ -1,0 +1,58 @@
+{block title}
+{_" Prehľad uživateľov "}
+{/block}
+{block head}
+
+<style>
+    body{
+        color: black;    
+    }     
+</style>
+<style type="text/css">
+    .text { color: black !important; }
+</style> 
+{/block}
+{block content}
+{foreach $flashes as $flash}
+    <div class="flash {$flash->type} success message" style="width:680px; position:relative;">{$flash->message}</div>
+{/foreach}
+<div>
+    &nbsp    
+</div>
+{control grid}
+        <div style="float:left;">
+			<a n:href="Homepage:default"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
+        </div>
+        <div style="float:right;">
+			<a n:href="Sprava:pridaj"><img src="{$basePath}/road_web/images/ikonky/icon_add.png" alt="Pridaj" width="50" height="50" class="edit icon"></i></a>	        
+		</div>
+
+<div class="detail" style="display:none;">
+
+</div>
+{/block}
+{block scripts}
+<script>
+    $("a.infoajax").on("click", function(e) {
+        e.preventDefault();
+        $.get($(this).attr("href"), function(msg) {
+            $('.detail').html(msg);
+            $(".detail").dialog({
+                width: 600,
+                height: 350,
+                modal: true
+            });
+        });
+    });
+</script>
+<script language="JavaScript">
+    $(".grid-action-delete").click(function() {
+        return  confirm("Naozaj chcete odstrániť túto položku ? ");
+    });
+
+    function remove_data()
+    {
+        return  confirm(" Naozaj chcete odstrániť túto položku ? ");
+    }
+</script>
+{/block}

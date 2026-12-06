@@ -1,0 +1,57 @@
+{var $robots = 'noindex'}
+
+{block title}{_"Prihlásenie do redakčného systému"}{/block}
+
+{block head}
+<style>
+    body {
+        background: linear-gradient(135deg, #0d6efd 0%, #00b9ff 100%) !important;
+        min-height: 100vh;
+    }
+    .login-card {
+        max-width: 420px;
+        margin: 80px auto;
+        border: none;
+        border-radius: 12px;
+    }
+</style>
+{/block}
+
+{block content}
+<div class="card shadow-lg login-card">
+    <div class="card-body p-4 p-sm-5">
+        <div class="text-center mb-4">
+            <h4 class="fw-bold text-dark mb-1">{_"RS JUSU"}</h4>
+            <p class="text-muted small mb-0">{_"Prihlásenie do redakčného systému"}</p>
+        </div>
+
+        <form n:name="signInForm">
+            <!-- Výpis chýb prihlásenia -->
+            <div n:if="$form->hasErrors()" class="alert alert-danger py-2 small">
+                <ul class="mb-0 ps-3">
+                    <li n:foreach="$form->errors as $error">{$error}</li>
+                </ul>
+            </div>
+
+            <div class="mb-3">
+                <label n:name="username" class="form-label fw-semibold small text-secondary" />
+                <input n:name="username" class="form-control form-control-lg" placeholder="Zadajte prihlasovacie meno">
+            </div>
+
+            <div class="mb-3">
+                <label n:name="password" class="form-label fw-semibold small text-secondary" />
+                <input n:name="password" class="form-control form-control-lg" placeholder="Zadajte heslo">
+            </div>
+
+            <div class="mb-4 form-check">
+                <input n:name="remember:" class="form-check-input">
+                <label n:name="remember:" class="form-check-label small text-muted" />
+            </div>
+
+            <div class="d-grid">
+                <input n:name="send" class="btn btn-primary btn-lg fw-semibold">
+            </div>
+        </form>
+    </div>
+</div>
+{/block}

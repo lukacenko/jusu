@@ -1,0 +1,68 @@
+{block head}
+
+{/block}
+{block content}
+
+<div class="col-md-8">
+
+
+
+        <!-- Blog Post -->
+		{foreach $clanky_filter as $k=>$v}
+        <div class="card mb-4">
+          <!--img class="card-img-top" src="http://placehold.it/750x300" alt="Card image cap"-->
+          <div class="card-body">
+            <h2 class="card-title">
+						  {if $v['text'] == ""}
+								{$v['nazov']}
+							  {else}
+								<u><a n:href="Clanky:detail, $v['id']">{$v['nazov']}</a></u>
+							  {/if}
+			</h2>
+            <p class="card-text">{!$v['hlavicka']}</p>
+			<a n:href="Clanky:detail, $v['id']" class="btn btn-primary" >Čitaj viac</a></u>
+          </div>
+          <div class="card-footer text-muted">
+            Posted on {$v['cas']} by {$v['autor']} <img src="{$basePath}/view_web/img/statistics.png" style="width:25px; height:25px; display:inline"> <b>Navstevnost:</b>  {$v['pocitadlo']}x
+          </div>
+        </div>
+		{/foreach}
+
+
+        <!-- Pagination -->
+        <ul class="pagination justify-content-center mb-4">
+		{control paginator}
+          <li class="page-item">
+            <a class="page-link" href="#">&larr; Older</a>
+          </li>
+          <li class="page-item disabled">
+            <a class="page-link" href="#">Newer &rarr;</a>
+          </li>
+        </ul>
+
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+		
+			
+			
+			
+			
+			
+			
+			
+{/block}
+{block scripts}
+{/block}
+
+
+
