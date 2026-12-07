@@ -1,50 +1,53 @@
 {block title}
 {_" Pridaj nový článok "}
 {/block}
+
 {block head}
 <link rel="stylesheet" type="text/css" href="{$basePath}/road_web/css/admin_css.css" />
-
-
 {/block}
+
 {include menu}
+
 {block content}
 {foreach $flashes as $flash}
     <div class="flash {$flash->type} success message" style="width:680px; position:relative;">{$flash->message}</div>
 {/foreach}
 
 {form mojPrvyForm}
-	<div id="tabs">
-	<div id="tabs-1">
-    <div class="pair">
-        <div class="editacia_clanku" style="margin-left:auto;margin-right:auto; width:630px;">
-		<table cellspacing="1" cellpadding="3">
-                <tbody>
-                    {control $form errors}
-                    <tr>
-                        <td><strong><label class="zadaj_ean_tovaru" for="kontrola_zliav"> {label hash_nazov /} </label></td>
-                        <td>{input hash_nazov}</span></td>
-                    </tr>
-                </tbody></table>
-        </div>   
-	    </div>
-		</div>
+    <div id="tabs">
+        <div id="tabs-1">
+            <div class="pair">
+                <div class="editacia_clanku" style="margin-left:auto; margin-right:auto; width:630px;">
+                    <table cellspacing="1" cellpadding="3" style="width:100%;">
+                        <tbody>
+                            {control $form, errors}
+                            <tr>
+                                <td><strong><label class="zadaj_ean_tovaru" for="kontrola_zliav">{label hash_nazov /}</label></strong></td>
+                                <td>{input hash_nazov}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>   
+            </div>
+        </div>
+
         <div class="pair">
-            <div class="divlabelbackground" style="margin-top:15px;">
+            <div class="divlabelbackground" style="margin: 15px auto 0 auto; width: 630px; display: flex; justify-content: space-between; align-items: center;">
                 <div class="submit_left">
-                    <a n:href="Clanky:prehlad"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
+                    <a n:href="Clanky:prehlad" style="display: inline-flex; align-items: center;">
+                        <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="50" height="50" class="back icon">
+                    </a>
                 </div>
                 <div class="submit_right">
                     {input send}    
                 </div>
             </div>
         </div>
-        <div id="dialog" style=" display:none;">
-        </div>
+
+        <div id="dialog" style="display:none;"></div>
     </div>
 {/form}
 {/block}
+
 {block scripts}
-
 {/block}
-
-

@@ -1,0 +1,2 @@
+[2026-12-07 08-35-35] PHP User Deprecated: Missing comma before tag arguments on line 22 at column 36. in C:\xampp\htdocs\web-project\jusu\vendor\latte\latte\src\Latte\Compiler\TagParser.php:192  @  https://localhost/web-project/jusu/www/admin/kategoria/editovat?hash_id=36 
+[2026-12-07 08-35-41] PHP User Deprecated: Missing comma before tag arguments on line 22 at column 36. in C:\xampp\htdocs\web-project\jusu\vendor\latte\latte\src\Latte\Compiler\TagParser.php:192  @  https://localhost/web-project/jusu/www/admin/kategoria/createnew 

@@ -95,22 +95,27 @@ class UploadPresenter extends BasePresenter {
     }
 
 // Spracovanie pridavania galerie
-    public function pridavaniegalerie(Form $form) {
-        $files = $form['img']->getValue();
-        foreach ($files as $file) {
+public function pridavaniegalerie(Form $form) {
+    $values = get_object_vars($form->getValues());
+    $files = $form['img']->getValue();
+    $path = $this->context->parameters['wwwDir'];
+
+    foreach ($files as $file) {
+        if ($file->isOK()) {
             $name = $file->getName();
-            $path = $this->context->parameters['wwwDir'];
-            $values = get_object_vars($form->getValues());
             $upload = "/data/galeria/" . $values['photo_category'] . "/" . $name;
-            $upload_images = $path . "/data/galeria/" . $values['photo_category'] . "/" . $name;
+            $upload_images = $path . $upload;
+            
             $this->model->saveNewPage($form->getValues(), $upload);
-            if ($file->isOK()) {
-                $file->move($upload_images);
-            }
+            $file->move($upload_images);
+            
             $this->flashMessage($upload, 'success');
         }
-        $this->redirect("Upload:editovat", $values['photo_category']);
     }
+
+    $this->redirect("Upload:editovat", $values['photo_category']);
+}
+
 
 // vytvorenie formularu pre upravu popisov pri fotografiach - uprava galerie
     protected function createComponentUpravaForm() {
@@ -134,7 +139,35 @@ class UploadPresenter extends BasePresenter {
         $this->model->upravapopisov($values);
         $this->redirect('this');
     }
+    
+public function zmenPoradieFotiek(array $poradie): void
+{
+    foreach ($poradie as $pozicia => $id) {
+        $this->database->table('gallery_photos')
+            ->where('id', (int) $id)
+            ->update(['pozicia' => (int) $pozicia]);
+    }
+}
+    
+// AJAX signál na uloženie poradia fotografií v galérii
+public function handleOrderPages(): void
+{
+    if (!$this->isAjax()) {
+        $this->redirect('this');
+    }
 
+    $pagesRaw = $this->getHttpRequest()->getPost('pages');
+    if ($pagesRaw) {
+        parse_str($pagesRaw, $pageOrder);
+        if (isset($pageOrder['page']) && is_array($pageOrder['page'])) {
+            $this->model->zmenPoradieFotiek($pageOrder['page']);
+            $this->sendJson(['status' => 'YES']);
+        }
+    }
+
+    $this->sendJson(['status' => 'NO']);
+}
+    
 // vytvorenie formularu pre pridanie novej kategorie
     protected function createComponentPridajKategoriuForm() {
         $form = new Form();

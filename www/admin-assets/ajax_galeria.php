@@ -1,6 +1,6 @@
 <?php
-mysql_connect("46.229.230.86","zn006300","kjimitaq","zn006302db");
-$database_name = 'zn006302db';
+mysql_connect("46.229.230.86","******","******","******");
+$database_name = '*****';
 mysql_select_db($database_name);
 parse_str($_POST['pages'], $pageOrder);
 

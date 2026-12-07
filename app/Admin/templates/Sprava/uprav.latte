@@ -3,10 +3,32 @@
 {/block}
 
 {block content}
-<div style="margin-left:auto; margin-right: auto; width:200px;">
-{control upravPouzivatelaForm}
-<div style="float:left;">
-	<a n:href="Homepage:default"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
-</div>
-</div>
+<div style="margin: 0 auto; width: 350px;">
+    {form upravPouzivatelaForm}
+        {* Zobrazí chyby a všetky polia formulára okrem tlačidla *}
+        {control $form, errors}
+        <table style="width: 100%; margin-bottom: 15px;">
+            {foreach $form->controls as $name => $field}
+                {continueIf $field instanceof Nette\Forms\Controls\SubmitButton}
+                <tr>
+                    <td>{label $name /}</td>
+                    <td>{input $name}</td>
+                </tr>
+            {/foreach}
+        </table>
 
+        {* Spodná lišta: Späť vľavo, Odoslať vpravo *}
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <a n:href="Homepage:default" style="display: inline-flex; align-items: center;">
+                <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="50" height="50" class="back icon">
+            </a>
+            
+            {foreach $form->controls as $name => $field}
+                {if $field instanceof Nette\Forms\Controls\SubmitButton}
+                    {input $name}
+                {/if}
+            {/foreach}
+        </div>
+    {/form}
+</div>
+{/block}

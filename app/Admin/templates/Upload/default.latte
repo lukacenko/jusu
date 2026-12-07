@@ -1,35 +1,88 @@
-{block head}
-<style>
+{block title}{_"Nahrávanie fotografií"}{/block}
 
+{block content}
+<div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+    <h4 class="fw-bold text-dark mb-0">{_"Nahrať fotografie do galérie"}</h4>
+    <a n:href="Upload:zoznam" class="btn btn-outline-secondary btn-sm">
+        &larr; {_"Späť na zoznam"}
+    </a>
+</div>
 
-    .divlabelbackground{
-        text-align: center;
-        margin-top: 10px;
-    }
-    .submit_left {
-        float: left;
-        width: 200px;
-    }
+<div class="card shadow-sm mx-auto" style="max-width: 550px;">
+    <div class="card-body p-4">
+        {form xmlForm}
+            {control $form, errors}
 
-    .submit_right {
-        float: right;
-        width: 200px;
-    }
-</style>
+            <div class="mb-3">
+                <label class="form-label fw-bold">{label gallery_nazov /}</label>
+                {input gallery_nazov, class => 'form-control'}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">{label photo_category /}</label>
+                <div class="input-group">
+                    {input photo_category, class => 'form-select'}
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#categoryModal">
+                        + {_"Nová kategória"}
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">{label img /}</label>
+                {input img, class => 'form-control'}
+            </div>
+
+            {* Načítavač a náhľad *}
+            <div id="loader" class="text-center my-3" style="display: none;">
+                <img src="{$basePath}/images/loader.gif" alt="Nahrávam...">
+            </div>
+            <div id="preview" class="alert alert-info" style="display: none;"></div>
+
+            {* Spodná lišta s zarovnanými tlačidlami *}
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <div class="d-flex align-items-center gap-2">
+                    <a n:href="Upload:zoznam" title="{_'Späť'}">
+                        <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="Späť" width="44" height="44">
+                    </a>
+                    <a href="#" title="{_'Zmazať'}">
+                        <img src="{$basePath}/admin-assets/images/ikonky/icon_delete.png" alt="Zmazať" width="44" height="44">
+                    </a>
+                </div>
+                <div>
+                    {input upload, class => 'btn btn-primary px-4'}
+                </div>
+            </div>
+        {/form}
+    </div>
+</div>
+
+{* Bootstrap 5 Modal namiesto starého jQuery UI dialogu *}
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="categoryModalLabel">{_"Pridať novú kategóriu"}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavrieť"></button>
+            </div>
+            <div class="modal-body">
+                {control pridajKategoriuForm}
+            </div>
+        </div>
+    </div>
+</div>
 {/block}
-{block scripts}
-<!--script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
-<script src="//code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
-<script type="text/javascript" src="{$basePath}/js/jquery.form.js"></script-->
-<script>
-    $(document).ready(function() {
-        var f = $('form');
-        var l = $('#loader'); // loder.gif image
-        var b = $('#button'); // upload button
-        var p = $('#preview'); // preview area
 
+{block scripts}
+<script>
+$(document).ready(function() {
+    var f = $('form');
+    var l = $('#loader');
+    var b = $('#button');
+    var p = $('#preview');
+
+    if ($.fn.ajaxForm) {
         b.click(function() {
-            // implement with ajaxForm Plugin
             f.ajaxForm({
                 beforeSend: function() {
                     l.show();
@@ -43,81 +96,13 @@
                     p.html(e).fadeIn();
                 },
                 error: function(e) {
+                    l.hide();
                     b.removeAttr('disabled');
                     p.html(e).fadeIn();
                 }
             });
         });
-    });
-
-    $(function() {
-        $("#dialog").dialog({
-            autoOpen: false,
-            show: {
-                effect: "blind",
-                duration: 1000
-            },
-            hide: {
-                effect: "explode",
-                duration: 1000
-            }
-        });
-        $("#opener").click(function(e) {
-            e.preventDefault();
-            $("#dialog").dialog("open");
-        });
-    });
+    }
+});
 </script>
-{/block}
-{block content}
-<img style="display:none" id="loader" src="{$basePath}/images/loader.gif" alt="Loading...." title="Loading...." />
-
-{form xmlForm}
-    <div class="pair">
-        <div class="editacia_clanku" style="margin-left:auto;margin-right:auto; width:400px;">
-            <table cellspacing="1" cellpadding="3" >
-                <tbody>
-                    <tr class="stred_riadok">
-                        <td><strong>{label gallery_nazov /}</strong></td>
-                        <td>
-                            {input gallery_nazov}                   
-                        </td>
-                    </tr>
-                    <tr class="stred_riadok">
-                        <td><strong>{label photo_category /}</strong></td>
-                        <td>
-                            {input photo_category}                   
-                            <button id="opener">{_" Pridať novú kategoriu "}</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>{label img /}</strong></td>
-                        <td>
-                            {input img}                
-                        </td>
-                    </tr>
-                </tbody></table>
-        </div>   
-        <div class="pair">
-            <div class="divlabelbackground">
-                <div class="submit_left">
-                    <a n:href="Upload:zoznam"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
-                    <a href="#"><img src="{$basePath}/road_web/images/ikonky/icon_delete.png" alt="Pridaj" width="50" height="50" class="delete icon"></a>
-                </div>
-                <div class="submit_right">
-                    {input upload}    
-                </div>
-            </div>
-        </div>
-    </div>
-{/form}
-
-
-<div id="dialog" title="Pridat novu kategoriu" style="displey:none;">
-    {control pridajKategoriuForm}
-</div>
-
-
-<div id="preview" style="display:none"></div>
-
 {/block}
