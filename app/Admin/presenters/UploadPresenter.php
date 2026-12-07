@@ -105,7 +105,6 @@ public function pridavaniegalerie(Form $form) {
             $name = $file->getName();
             $upload = "/data/galeria/" . $values['photo_category'] . "/" . $name;
             $upload_images = $path . $upload;
-            
             $this->model->saveNewPage($form->getValues(), $upload);
             $file->move($upload_images);
             
