@@ -1,94 +1,122 @@
 <?php
 
-/**
- * Description of NastaveniaRepository
- *
- * @author Lukacenko
- */
+declare(strict_types=1);
 
 namespace AdminModule\Todo;
-use Nette;
 
-class GaleriaclankyRepository extends Repository {
-
-    // ulozi novo vytvorenu stranku
-    public function saveNewPage($values, $url) {
-        $values = get_object_vars($values);
-        $stranky = array(
+class GaleriaclankyRepository extends Repository
+{
+    // Uloží novú fotografiu do galérie článku
+    public function saveNewPage($values, string $url): void
+    {
+        $stranky = [
             'gallery_nazov' => $values['gallery_nazov'],
             'id_clanku_galeria' => $values['id_clanku_galeria'],
-            'url' => $url
-        );
+            'url' => $url,
+        ];
         $this->connection->begin();
         $this->connection->insert('gallery_clanky', $stranky)->execute();
         $this->connection->commit();
     }
-	
-	public function ziskajdata2() {
-        return $this->connection->select('id, nazov')->from('clanky')->fetchPairs('id', 'nazov');
+
+    public function ziskajdata2(): array
+    {
+        return $this->connection->select('id, nazov')
+            ->from('clanky')
+            ->fetchPairs('id', 'nazov');
     }
 
-
-    // ulozi novu galeriu 
-    public function ulozGaleriu($values) {
-        $values = get_object_vars($values);
-        $hodnoty = array(
+    // Uloží novú kategóriu galérie
+    public function ulozGaleriu($values): void
+    {
+        $hodnoty = [
             'category_name' => $values['nazov_kategorie'],
-            'poznamka' => $values['poznamka']
-        );
+            'poznamka' => $values['poznamka'],
+        ];
         $this->connection->begin();
         $this->connection->insert('gallery_category', $hodnoty)->execute();
         $this->connection->commit();
     }
 
-    // zobrazi vsetky existujuce galerie  
-    public function zobrazGalerie() {
-        return $this->connection->select('*')->from('gallery_clanky')->Join('clanky')->on('gallery_clanky.id_clanku_galeria = clanky.id')->groupBy('gallery_nazov')->fetchAll();
+    // Zobrazí všetky existujúce galérie článkov
+    public function zobrazGalerie(): array
+    {
+        return $this->connection->select('*')
+            ->from('gallery_clanky')
+            ->join('clanky')->on('gallery_clanky.id_clanku_galeria = clanky.id')
+            ->groupBy('gallery_nazov')
+            ->fetchAll();
     }
 
-    // zobrazi informacie pre upravu galerie
-	    public function upravaGalerie($values) {
-        return $this->connection->select('*')->from('gallery_clanky')->where('id_clanku_galeria=%i', $values)->orderBy('id', 'DESC')->fetchAll();
+    // Zobrazí fotografie pre úpravu galérie článku
+    public function upravaGalerie($values): array
+    {
+        return $this->connection->select('*')
+            ->from('gallery_clanky')
+            ->where('id_clanku_galeria=%i', $values)
+            ->orderBy('pozicia', 'ASC')
+            ->orderBy('id', 'DESC')
+            ->fetchAll();
     }
 
-    // zobrazi kategorie galerii
-    public function zobrazKategorie() {
-        return $this->connection->select('category_name, category_id')->from('gallery_category')->fetchPairs('category_id', 'category_name');
+    // Uloží nové poradie fotiek pri presúvaní myšou
+    public function zmenPoradieFotiek(array $poradie): void
+    {
+        $this->connection->begin();
+        foreach ($poradie as $pozicia => $id) {
+            $this->connection->update('gallery_clanky', ['pozicia' => (int) $pozicia])
+                ->where('id=%i', (int) $id)
+                ->execute();
+        }
+        $this->connection->commit();
     }
 
-    // ulozi popisi jednotlivych fotiek
-    public function upravaPopisov($values) {
+    // Zobrazí kategórie galérií
+    public function zobrazKategorie(): array
+    {
+        return $this->connection->select('category_name, category_id')
+            ->from('gallery_category')
+            ->fetchPairs('category_id', 'category_name');
+    }
+
+    // Uloží popisy jednotlivých fotiek
+    public function upravaPopisov($values): void
+    {
         foreach ($values as $h => $k) {
-            $galeria_values = array(
-                'photo_caption' => $k
-            );
-            $this->connection->update('gallery_clanky', $galeria_values)->where('id=%i', $h)->execute();
+            $galeria_values = [
+                'photo_caption' => $k,
+            ];
+            $this->connection->update('gallery_clanky', $galeria_values)
+                ->where('id=%i', (int) $h)
+                ->execute();
         }
     }
 
-    // ulozenie novej kategorie pre galerie
-    public function ulozenienovejkategorie($values) {
-        $zaznamy_kategorie = array(
+    // Uloženie novej kategórie pre galérie
+    public function ulozenienovejkategorie($values): void
+    {
+        $zaznamy_kategorie = [
             'category_name' => $values['category_name'],
-            'poznamka' => $values['poznamka']
-        );
+            'poznamka' => $values['poznamka'],
+        ];
         $this->connection->begin();
         $this->connection->insert('gallery_category', $zaznamy_kategorie)->execute();
         $this->connection->commit();
     }
 
-    // odstrani galeriu s databazi 
-    public function odstranGaleriu($id) {
+    // Odstráni celú galériu článku z databázy
+    public function odstranGaleriu($id): bool
+    {
         $this->connection->begin();
-        $this->connection->query("DELETE FROM gallery_clanky WHERE id_clanku_galeria = %i", $id);
+        $this->connection->query('DELETE FROM gallery_clanky WHERE id_clanku_galeria = %i', $id);
         $this->connection->commit();
         return true;
     }
 
-    // odstrani jednu fotku s databazi
-    public function odstranFotku($id) {
-        $this->connection->query("DELETE FROM gallery_clanky WHERE id = %i", $id);
+    // Odstráni jednu fotku z databázy
+    public function odstranFotku($id): bool
+    {
+        $this->connection->query('DELETE FROM gallery_clanky WHERE id = %i', $id);
         return true;
     }
-
 }

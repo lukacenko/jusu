@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-class Container_ae329c4532_3a64dabf extends Nette\DI\Container
+class Container_ae329c4532_c59dacee extends Nette\DI\Container
 {
 	protected array $tags = [
 		'nette.inject' => [
@@ -942,7 +942,7 @@ class Container_ae329c4532_3a64dabf extends Nette\DI\Container
 	{
 		return new class ($this) implements Nette\Bridges\ApplicationLatte\LatteFactory {
 			public function __construct(
-				private Container_ae329c4532_3a64dabf $container,
+				private Container_ae329c4532_c59dacee $container,
 			) {
 			}
 
@@ -1111,6 +1111,17 @@ class Container_ae329c4532_3a64dabf extends Nette\DI\Container
 		$service->addLocaleResolver($this->getService('translation.localeResolverRouter'));
 		$service->addLocaleResolver($this->getService('translation.localeResolverParameter'));
 		$service->addLocaleResolver($this->getService('translation.localeResolverHeader'));
+		$service->addResource(
+			'C:\xampp\htdocs\web-project\jusu\app/lang\contributte_datagrid.en.neon',
+			'en',
+			'contributte_datagrid',
+		);
+		$service->addResource(
+			'C:\xampp\htdocs\web-project\jusu\app/lang\contributte_datagrid.sk.neon',
+			'sk',
+			'contributte_datagrid',
+		);
+		$service->addResource('C:\xampp\htdocs\web-project\jusu\app/lang\messages.en.neon', 'en', 'messages');
 		$service->addResource('C:\xampp\htdocs\web-project\jusu\app/lang\messages.sk.neon', 'sk', 'messages');
 		return $service;
 	}
@@ -1131,6 +1142,19 @@ class Container_ae329c4532_3a64dabf extends Nette\DI\Container
 		$service->setFallbackLocales(['sk']);
 		$service->returnOriginalMessage = true;
 		$service->addLoader('neon', $this->getService('translation.loaderNeon'));
+		$service->addResource(
+			'neon',
+			'C:\xampp\htdocs\web-project\jusu\app/lang\contributte_datagrid.en.neon',
+			'en',
+			'contributte_datagrid',
+		);
+		$service->addResource(
+			'neon',
+			'C:\xampp\htdocs\web-project\jusu\app/lang\contributte_datagrid.sk.neon',
+			'sk',
+			'contributte_datagrid',
+		);
+		$service->addResource('neon', 'C:\xampp\htdocs\web-project\jusu\app/lang\messages.en.neon', 'en', 'messages');
 		$service->addResource('neon', 'C:\xampp\htdocs\web-project\jusu\app/lang\messages.sk.neon', 'sk', 'messages');
 		return $service;
 	}
@@ -1215,4 +1239,4 @@ class Container_ae329c4532_3a64dabf extends Nette\DI\Container
 	}
 }
 
-return 'Container_ae329c4532_3a64dabf';
+return 'Container_ae329c4532_c59dacee';

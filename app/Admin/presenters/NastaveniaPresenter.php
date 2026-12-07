@@ -1,78 +1,75 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AdminModule;
 
 use Nette\Application\UI;
 
-/**
- * Description of NastaveniaPresenter
- *
- * @author Lukacenko
- */
-class NastaveniaPresenter extends BasePresenter {
-
-    private $id;
+class NastaveniaPresenter extends BasePresenter
+{
     private $authenticator;
     private $model;
     private $taskRepository;
 
-    public function inject(Todo\NastaveniaRepository $model, Todo\Authenticator $authenticator, Todo\Authenticator $taskRepository) {
+    public function inject(
+        Todo\NastaveniaRepository $model,
+        Todo\Authenticator $authenticator,
+        Todo\Authenticator $taskRepository
+    ): void {
         $this->model = $model;
         $this->authenticator = $authenticator;
         $this->taskRepository = $taskRepository;
     }
 
-    // zisti ci je uzivatel prihlaseny
-    protected function startup(): void {
+    // Zistí, či je používateľ prihlásený
+    protected function startup(): void
+    {
         parent::startup();
         if (!$this->getUser()->isLoggedIn()) {
             $this->redirect('Sign:in');
         }
     }
 
-    public function actionDefault() {
-        
+    public function actionDefault(): void
+    {
     }
 
-    // vytvori formular pre meta udaje 
-    protected function createComponentMetaUdajeForm() {
-        $hlavna = true;
-        $data = $this->model->ziskajData1();
-        $form = new UI\Form;
+    // Vytvorí formulár pre meta údaje
+    protected function createComponentMetaUdajeForm(): UI\Form
+    {
+        $form = new UI\Form();
         $form->setTranslator($this->translator);
-        
-        // klucove udaje stranky
-        $form->addText('meta_autor_kluce', 'Kľúčové slová:')
-            ->setDefaultValue($data['meta_autor_kluce'] ?? '');
-            
-        // autor stranky
-        $form->addText('meta_autor', 'Autor:')
-            ->setDefaultValue($data['meta_autor'] ?? '');
-            
-        // strucny popis tematiky stranky
-        $form->addTextArea('meta_description', 'Popis stránky:')
-            ->setDefaultValue($data['meta_description'] ?? '');
-            
-        $form->addHidden('meta_is_hlavna')
-            ->setDefaultValue($hlavna);
-            
+
+        // Kľúčové údaje stránky
+        $form->addText('meta_autor_kluce', 'Kľúčové slová:');
+
+        // Autor stránky
+        $form->addText('meta_autor', 'Autor:');
+
+        // Stručný popis tematiky stránky
+        $form->addTextArea('meta_description', 'Popis stránky:');
+
+        $form->addHidden('meta_is_hlavna', '1');
+
         $form->addSubmit('send', 'Uložiť nastavenia');
-        
-        $form->onSuccess[] = [$this, 'Spracuj'];
+
+        // Načítanie a predvyplnenie hodnôt z databázy
+        $data = $this->model->ziskajData1();
+        if ($data) {
+            $form->setDefaults($data);
+        }
+
+        $form->onSuccess[] = [$this, 'spracuj'];
         $form->addProtection();
         return $form;
     }
 
-    // spracovanie pridania meta udajov
-    public function Spracuj($form) {
-        if ($form->isSuccess()) {
-            $this->flashMessage('Úspešne uložené', 'success');
-            $data = $form->getValues();
-            $this->model->ulozmeta($data);
-            $this->redirect('Homepage:default');
-        } else {
-            $form->addError('Vyskytla sa chyba pri odosielaní formulára');
-        }
+    // Spracovanie uloženia meta údajov
+    public function spracuj(UI\Form $form, \Nette\Utils\ArrayHash $values): void
+    {
+        $this->model->ulozmeta($values);
+        $this->flashMessage($this->translator->translate('Úspešne uložené'), 'success');
+        $this->redirect('this');
     }
-
 }

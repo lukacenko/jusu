@@ -1,48 +1,86 @@
+{block title}{_"Úprava fotografií galérie článku"}{/block}
+
 {block content}
-{form upravaForm}
-    <div id="menu-pages">
-        {foreach $data_pre_form as $k=>$v}
-            <table style="float:left; margin-left:5px;margin-right:5px;" class="row" id="page_{$v['id']}">
-                <tr>
-                    <td colspan="2" style="text-align: center;"><img src="{$basePath.$v['url']}" alt="{$v['photo_caption']}" height="70px" width="70px"></td>
-                </tr>
-                <tr>
-                    <td>{input $v['id']}</td>
-                    <td><a n:href="Galeriaclanky:deletefoto, $v['id']" onClick="return remove_data();"><i class="remove icon"></i></a></td>
-                </tr>
-
-            </table>
-        {/foreach}
-    </div>
-    <div style="clear:both; padding-top:25px;">
-
-        <div style="float:left;">
-            <a n:href="Galeriaclanky:zoznam"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
-        </div>
-        <div style="float:right;">
-            {input upload}
-        </div>
-
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">{_"Úprava fotografií galérie článku"}</h5>
+        <span class="badge bg-secondary">{count($data_pre_form ?? [])} {_"fotiek"}</span>
     </div>
 
-{/form}
+    <div class="card-body">
+        {form upravaForm}
+            {control $form, errors}
 
+            <!-- Mriežka fotografií (Bootstrap 5 + zachované ID pre sortable) -->
+            <div id="menu-pages" class="row g-3">
+                <div n:foreach="$data_pre_form as $v" class="col-6 col-sm-4 col-md-3 col-lg-2" id="page_{$v['id']}">
+                    <div class="card h-100 shadow-sm">
+                        <img src="{$basePath}{$v['url']}" 
+                             class="card-img-top drag-handle" 
+                             alt="{$v['photo_caption'] ?? ''}" 
+                             style="height: 130px; object-fit: cover; cursor: grab;" 
+                             title="{_'Potiahnutím zmeníte poradie'}">
+                        
+                        <div class="card-body p-2 d-flex flex-column justify-content-between">
+                            <div class="mb-2">
+                                {input $v['id'], class => 'form-control form-control-sm', placeholder => 'Popis fotky'}
+                            </div>
+                            
+                            <div>
+                                <a n:href="Galeriaclanky:deletefoto, $v['id']" 
+                                   onclick="return remove_data();" 
+                                   class="btn btn-sm btn-outline-danger w-100" 
+                                   title="{_'Vymazať fotku'}">
+                                    {_"Vymazať"}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div n:if="empty($data_pre_form)" class="col-12 text-center text-muted py-4">
+                    {_"V tejto galérii zatiaľ nie sú žiadne fotografie."}
+                </div>
+            </div>
+
+            <!-- Spodné tlačidlá (Späť a Uložiť) -->
+            <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <a n:href="Galeriaclanky:zoznam" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/admin-assets/images/ikonky/icon_back.png" alt="{_'Späť'}" width="24" height="24">
+                    <span>{_"Späť"}</span>
+                </a>
+
+                {input upload}
+            </div>
+        {/form}
+    </div>
+</div>
 {/block}
+
 {block scripts}
+{include parent}
 <script>
-var url = {$basePath};
+    var orderPagesUrl = {link orderPages!};
+    var confirmDeleteText = {_"Naozaj chcete odstrániť túto položku?"};
 </script>
 <script n:syntax="off">
-    function remove_data()
-    {
-        return  confirm("{_" Naozaj chcete odstrániť túto položku ? "}");
+    function remove_data() {
+        return confirm(confirmDeleteText);
     }
+
     $(document).ready(function() {
-        $("#menu-pages").sortable({
-            update: function(event, ui) {
-                $.post(url+"/road_web/ajax_galeria.php", {type: "orderPages", pages: $('#menu-pages').sortable('serialize')});
-            }
-        });
+        if ($.fn.sortable) {
+            $("#menu-pages").sortable({
+                handle: ".drag-handle",
+                cursor: "grabbing",
+                tolerance: "pointer",
+                update: function(event, ui) {
+                    $.post(orderPagesUrl, {
+                        pages: $('#menu-pages').sortable('serialize')
+                    });
+                }
+            });
+        }
     });
 </script>
 {/block}

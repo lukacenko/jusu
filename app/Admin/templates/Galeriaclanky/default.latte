@@ -1,122 +1,84 @@
-{block head}
-<style>
+{block title}{_"Pridať galériu k článku"}{/block}
 
-
-    .divlabelbackground{
-        text-align: center;
-        margin-top: 10px;
-    }
-    .submit_left {
-        float: left;
-        width: 200px;
-    }
-
-    .submit_right {
-        float: right;
-        width: 200px;
-    }
-</style>
-{/block}
-{block scripts}
-<!--script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
-<script src="//code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
-<script type="text/javascript" src="{$basePath}/js/jquery.form.js"></script-->
-<script>
-    $(document).ready(function() {
-        var f = $('form');
-        var l = $('#loader'); // loder.gif image
-        var b = $('#button'); // upload button
-        var p = $('#preview'); // preview area
-
-        b.click(function() {
-            // implement with ajaxForm Plugin
-            f.ajaxForm({
-                beforeSend: function() {
-                    l.show();
-                    b.attr('disabled', 'disabled');
-                    p.fadeOut();
-                },
-                success: function(e) {
-                    l.hide();
-                    f.resetForm();
-                    b.removeAttr('disabled');
-                    p.html(e).fadeIn();
-                },
-                error: function(e) {
-                    b.removeAttr('disabled');
-                    p.html(e).fadeIn();
-                }
-            });
-        });
-    });
-
-    $(function() {
-        $("#dialog").dialog({
-            autoOpen: false,
-            show: {
-                effect: "blind",
-                duration: 1000
-            },
-            hide: {
-                effect: "explode",
-                duration: 1000
-            }
-        });
-        $("#opener").click(function(e) {
-            e.preventDefault();
-            $("#dialog").dialog("open");
-        });
-    });
-</script>
-{/block}
 {block content}
-<img style="display:none" id="loader" src="{$basePath}/images/loader.gif" alt="Loading...." title="Loading...." />
-
-{form xmlForm}
-    <div class="pair">
-        <div class="editacia_clanku" style="margin-left:auto;margin-right:auto; width:400px;">
-            <table cellspacing="1" cellpadding="3" >
-                <tbody>
-                    <tr class="stred_riadok">
-                        <td><strong>{label gallery_nazov /}</strong></td>
-                        <td>
-                            {input gallery_nazov}                   
-                        </td>
-                    </tr>
-                    <tr class="stred_riadok">
-                        <td><strong>{label id_clanku_galeria /}</strong></td>
-                        <td>
-                            {input id_clanku_galeria}                   
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>{label img /}</strong></td>
-                        <td>
-                            {input img}                
-                        </td>
-                    </tr>
-                </tbody></table>
-        </div>   
-        <div class="pair">
-            <div class="divlabelbackground">
-                <div class="submit_left">
-                    <a n:href="Galeriaclanky:zoznam"><img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="Pridaj" width="50" height="50" class="back icon"></a>
-                    <a href="#"><img src="{$basePath}/road_web/images/ikonky/icon_delete.png" alt="Pridaj" width="50" height="50" class="delete icon"></a>
-                </div>
-                <div class="submit_right">
-                    {input upload}    
-                </div>
-            </div>
-        </div>
-    </div>
-{/form}
-
-
-<div id="dialog" title="Pridat novu kategoriu" style="displey:none;">
-    {control pridajKategoriuForm}
+<div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+    <h4 class="fw-bold text-dark mb-0">{_"Pridať galériu k článku"}</h4>
+    <a n:href="Galeriaclanky:zoznam" class="btn btn-outline-secondary btn-sm">
+        &larr; {_"Späť na zoznam"}
+    </a>
 </div>
 
+<div class="card shadow-sm mx-auto" style="max-width: 550px;">
+    <div class="card-body p-4">
+        {form xmlForm}
+            {control $form, errors}
 
-<div id="preview" style="display:none"></div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">{label gallery_nazov /}</label>
+                {input gallery_nazov}
+            </div>
 
+            <div class="mb-3">
+                <label class="form-label fw-bold">{label id_clanku_galeria /}</label>
+                {input id_clanku_galeria}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">{label img /}</label>
+                {input img}
+            </div>
+
+            {* Načítavač a náhľad *}
+            <div id="loader" class="text-center my-3" style="display: none;">
+                <img src="{$basePath}/images/loader.gif" alt="Nahrávam...">
+            </div>
+            <div id="preview" class="alert alert-info" style="display: none;"></div>
+
+            {* Spodná lišta s zarovnanými tlačidlami *}
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <a n:href="Galeriaclanky:zoznam" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <img src="{$basePath}/road_web/images/ikonky/icon_back.png" alt="{_'Späť'}" width="24" height="24">
+                    <span>{_"Späť"}</span>
+                </a>
+
+                {input upload}
+            </div>
+        {/form}
+    </div>
+</div>
+{/block}
+
+{block scripts}
+{include parent}
+<script>
+    $(document).ready(function() {
+        var f = $('#form');
+        var l = $('#loader');
+        var b = $('#button');
+        var p = $('#preview');
+
+        if ($.fn.ajaxForm) {
+            b.click(function() {
+                f.ajaxForm({
+                    beforeSend: function() {
+                        l.show();
+                        b.attr('disabled', 'disabled');
+                        p.fadeOut();
+                    },
+                    success: function(e) {
+                        l.hide();
+                        f.resetForm();
+                        b.removeAttr('disabled');
+                        p.html(e).fadeIn();
+                    },
+                    error: function(e) {
+                        l.hide();
+                        b.removeAttr('disabled');
+                        p.html(e).fadeIn();
+                    }
+                });
+            });
+        }
+    });
+</script>
 {/block}

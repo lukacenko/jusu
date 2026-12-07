@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AdminModule;
 
 use Nette\Application\UI\Form;
+use Nette\Utils\ArrayHash;
 use Nette\Utils\Finder;
 
 class GaleriaclankyPresenter extends BasePresenter
@@ -33,10 +34,9 @@ class GaleriaclankyPresenter extends BasePresenter
         if (!$this->getUser()->isLoggedIn()) {
             $this->redirect('Sign:in');
         }
-        // Bezpečné získanie cesty k www priečinku
         $this->wwwDir = isset($_SERVER['SCRIPT_FILENAME'])
             ? dirname($_SERVER['SCRIPT_FILENAME'])
-            : __DIR__ . '/../../../www';
+            : dirname(__DIR__, 3) . '/www';
     }
 
     // Editovanie galérie
@@ -89,6 +89,25 @@ class GaleriaclankyPresenter extends BasePresenter
         }
     }
 
+    // AJAX signál na uloženie poradia fotografií (ak ho budete používať aj tu)
+    public function handleOrderPages(): void
+    {
+        if (!$this->isAjax()) {
+            $this->redirect('this');
+        }
+
+        $pagesRaw = $this->getHttpRequest()->getPost('pages');
+        if ($pagesRaw) {
+            parse_str($pagesRaw, $pageOrder);
+            if (isset($pageOrder['page']) && is_array($pageOrder['page'])) {
+                $this->model->zmenPoradieFotiek($pageOrder['page']);
+                $this->sendJson(['status' => 'YES']);
+            }
+        }
+
+        $this->sendJson(['status' => 'NO']);
+    }
+
     // Formulár na pridanie galérie
     protected function createComponentXmlForm(): Form
     {
@@ -100,13 +119,12 @@ class GaleriaclankyPresenter extends BasePresenter
             ->setHtmlAttribute('class', 'form-control')
             ->setRequired('Zadajte prosím názov galérie');
 
-        // Výber článku, ku ktorému sa galéria priradí
         $form->addSelect('id_clanku_galeria', 'Na ktorý článok:', $this->model->ziskajdata2() ?? [])
             ->setHtmlAttribute('class', 'form-select');
 
-        // Nahrávanie viacerých súborov naraz (moderný Nette zápis)
         $form->addMultiUpload('img', 'Súbor(y):')
-            ->setHtmlAttribute('class', 'form-control');
+            ->setHtmlAttribute('class', 'form-control')
+            ->setRequired('Vyberte aspoň jednu fotografiu');
 
         $form->addSubmit('upload', 'Uložiť galériu')
             ->setHtmlAttribute('class', 'btn btn-primary');
@@ -116,12 +134,17 @@ class GaleriaclankyPresenter extends BasePresenter
     }
 
     // Spracovanie pridávania galérie
-    public function pridavaniegalerie(Form $form, \stdClass $values): void
+    public function pridavaniegalerie(Form $form, ArrayHash $values): void
     {
-        $files = $values->img;
-        foreach ($files as $file) {
+        $targetDir = $this->wwwDir . '/data/galeriaClanky/' . $values->id_clanku_galeria;
+        if (!is_dir($targetDir)) {
+            mkdir($targetDir, 0777, true);
+        }
+
+        foreach ($values->img as $file) {
             if ($file->isOK()) {
-                $name = $file->getSanitizedName();
+                $rawName = basename($file->getUntrustedName());
+                $name = preg_replace('/[^a-zA-Z0-9._-]/', '_', $rawName);
                 $upload = '/data/galeriaClanky/' . $values->id_clanku_galeria . '/' . $name;
                 $uploadImages = $this->wwwDir . $upload;
 
@@ -153,7 +176,7 @@ class GaleriaclankyPresenter extends BasePresenter
     }
 
     // Spracovanie úpravy popisov galérie
-    public function upravaHotova(Form $form, \stdClass $values): void
+    public function upravaHotova(Form $form, ArrayHash $values): void
     {
         $this->model->upravapopisov($values);
         $this->flashMessage('Popisy boli uložené', 'success');
@@ -181,7 +204,7 @@ class GaleriaclankyPresenter extends BasePresenter
     }
 
     // Spracovanie pridania kategórie
-    public function pridaniekategoriu(Form $form, \stdClass $values): void
+    public function pridaniekategoriu(Form $form, ArrayHash $values): void
     {
         $this->model->ulozenienovejkategorie($values);
         $this->flashMessage('Kategória bola pridaná', 'success');

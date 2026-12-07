@@ -15,7 +15,7 @@ return array (
     'AdminModule\\Todo\\GaleriaclankyRepository' => 
     array (
       0 => 'C:\\xampp\\htdocs\\web-project\\jusu\\app\\Admin\\model\\GaleriaclankyRepository.php',
-      1 => 1796074328,
+      1 => 1796662984,
     ),
     'AdminModule\\Todo\\HomepageRepository' => 
     array (
@@ -35,7 +35,7 @@ return array (
     'AdminModule\\Todo\\NastaveniaRepository' => 
     array (
       0 => 'C:\\xampp\\htdocs\\web-project\\jusu\\app\\Admin\\model\\NastaveniaRepository.php',
-      1 => 1796074327,
+      1 => 1796663656,
     ),
     'AdminModule\\Todo\\Repository' => 
     array (
@@ -55,7 +55,7 @@ return array (
     'AdminModule\\Todo\\UploadRepository' => 
     array (
       0 => 'C:\\xampp\\htdocs\\web-project\\jusu\\app\\Admin\\model\\UploadRepository.php',
-      1 => 1796074327,
+      1 => 1796662768,
     ),
     'AdminModule\\Todo\\UserRepository' => 
     array (
@@ -75,7 +75,7 @@ return array (
     'AdminModule\\GaleriaclankyPresenter' => 
     array (
       0 => 'C:\\xampp\\htdocs\\web-project\\jusu\\app\\Admin\\presenters\\GaleriaclankyPresenter.php',
-      1 => 1796318124,
+      1 => 1796662942,
     ),
     'AdminModule\\HomepagePresenter' => 
     array (
@@ -95,7 +95,7 @@ return array (
     'AdminModule\\NastaveniaPresenter' => 
     array (
       0 => 'C:\\xampp\\htdocs\\web-project\\jusu\\app\\Admin\\presenters\\NastaveniaPresenter.php',
-      1 => 1796317725,
+      1 => 1796663690,
     ),
     'AdminModule\\SignPresenter' => 
     array (
@@ -115,7 +115,7 @@ return array (
     'AdminModule\\UploadPresenter' => 
     array (
       0 => 'C:\\xampp\\htdocs\\web-project\\jusu\\app\\Admin\\presenters\\UploadPresenter.php',
-      1 => 1796630755,
+      1 => 1796662838,
     ),
     'App\\Bootstrap' => 
     array (
@@ -195,50 +195,23 @@ return array (
   ),
   1 => 
   array (
-    'Nette\\Neon\\Evaluator' => 3,
+    'Nette\\Neon\\Evaluator' => 2,
     'bool' => 3,
-    'array' => 3,
-    'string' => 2,
-    'object' => 2,
+    'array' => 2,
+    'string' => 1,
+    'object' => 1,
     'null' => 3,
     'Deprecated' => 3,
     'AdminModule\\KategoriaDefaultTemplate' => 3,
     'AdminModule\\KategoriaTemplate' => 3,
     'Contributte\\Datagrid\\DatagridTemplate' => 3,
     'Contributte\\Datagrid\\Components\\DatagridPaginator\\DatagridPaginatorTemplate' => 3,
+    'AdminModule\\StrankaDefaultTemplate' => 3,
+    'AdminModule\\StrankaTemplate' => 3,
     'AdminModule\\ClankyPrehladTemplate' => 3,
     'AdminModule\\ClankyTemplate' => 3,
-    'AdminModule\\SpravaDefaultTemplate' => 3,
-    'AdminModule\\SpravaTemplate' => 3,
-    'AdminModule\\HomepageDefaultTemplate' => 3,
-    'AdminModule\\HomepageTemplate' => 3,
-    'AdminModule\\ClankyCreatenewTemplate' => 2,
-    'AdminModule\\StrankaMenuTemplate' => 2,
-    'AdminModule\\StrankaTemplate' => 3,
-    'AdminModule\\StrankaDefaultTemplate' => 3,
-    'AdminModule\\KategoriaEditovatTemplate' => 3,
-    'AdminModule\\KategoriaCreatenewTemplate' => 3,
-    'AdminModule\\KategoriaDeleteTemplate' => 1,
-    'AdminModule\\ClankyEditovatTemplate' => 2,
-    'AdminModule\\SpravaUpravTemplate' => 3,
-    'AdminModule\\SpravaPridajTemplate' => 3,
-    'AdminModule\\NastaveniaDefaultTemplate' => 3,
-    'AdminModule\\NastaveniaTemplate' => 3,
-    'AdminModule\\UploadZoznamTemplate' => 3,
-    'AdminModule\\UploadTemplate' => 3,
-    'AdminModule\\MultimediaDefaultTemplate' => 3,
-    'AdminModule\\MultimediaTemplate' => 3,
-    'AdminModule\\GaleriaclankyZoznamTemplate' => 3,
-    'AdminModule\\GaleriaclankyTemplate' => 3,
-    'AdminModule\\GaleriaclankyEditovatTemplate' => 3,
-    'AdminModule\\GaleriaclankyDefaultTemplate' => 1,
-    'AdminModule\\UploadDefaultTemplate' => 3,
-    'AdminModule\\UploadEditovatTemplate' => 3,
-    'AdminModule\\SignInTemplate' => 1,
-    'AdminModule\\SignTemplate' => 1,
-    'App\\Presentation\\Front\\HomepageDefaultTemplate' => 2,
-    'App\\Presentation\\Front\\HomepageTemplate' => 2,
-    'App\\Components\\VisualPaginatorTemplate' => 2,
+    'AdminModule\\SpravaDefaultTemplate' => 2,
+    'AdminModule\\SpravaTemplate' => 2,
   ),
   2 => 
   array (

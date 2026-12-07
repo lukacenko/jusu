@@ -11,9 +11,10 @@ use Nette;
 
 class UploadRepository extends Repository {
 
-    // ulozi novo vytvorenu stranku
     public function saveNewPage($values, $url) {
-        $values = get_object_vars($values);
+        if (is_object($values)) {
+            $values = (array) $values;
+        }
         $stranky = array(
             'gallery_nazov' => $values['gallery_nazov'],
             'photo_category' => $values['photo_category'],
@@ -23,6 +24,7 @@ class UploadRepository extends Repository {
         $this->connection->insert('gallery_photos', $stranky)->execute();
         $this->connection->commit();
     }
+
 
     // ulozi novu galeriu 
     public function ulozGaleriu($values) {
@@ -38,26 +40,51 @@ class UploadRepository extends Repository {
 
     // zobrazi vsetky existujuce galerie  
     public function zobrazGalerie() {
-        return $this->connection->select('*')->from('gallery_photos')->Join('gallery_category')->on('gallery_photos.photo_category = gallery_category.category_id')->groupBy('photo_category')->orderBy('id', 'DESC')->fetchAll();
+        return $this->connection->select('*')
+            ->from('gallery_photos')
+            ->Join('gallery_category')->on('gallery_photos.photo_category = gallery_category.category_id')
+            ->groupBy('photo_category')
+            ->orderBy('id', 'DESC')
+            ->fetchAll();
     }
 
-    // zobrazi informacie pre upravu galerie
+    // zobrazi informacie pre upravu galerie (zoradené podľa uloženej pozície)
     public function upravaGalerie($values) {
-        return $this->connection->select('*')->from('gallery_photos')->where('photo_category=%i', $values)->orderBy('id', 'DESC')->fetchAll();
+        return $this->connection->select('*')
+            ->from('gallery_photos')
+            ->where('photo_category=%i', $values)
+            ->orderBy('pozicia', 'ASC')
+            ->orderBy('id', 'DESC')
+            ->fetchAll();
+    }
+
+    // ulozi nove poradie fotiek pri presuvani mysou
+    public function zmenPoradieFotiek(array $poradie): void {
+        $this->connection->begin();
+        foreach ($poradie as $pozicia => $id) {
+            $this->connection->update('gallery_photos', ['pozicia' => (int) $pozicia])
+                ->where('id=%i', (int) $id)
+                ->execute();
+        }
+        $this->connection->commit();
     }
 
     // zobrazi kategorie galerii
     public function zobrazKategorie() {
-        return $this->connection->select('category_name, category_id')->from('gallery_category')->fetchPairs('category_id', 'category_name');
+        return $this->connection->select('category_name, category_id')
+            ->from('gallery_category')
+            ->fetchPairs('category_id', 'category_name');
     }
 
-    // ulozi popisi jednotlivych fotiek
+    // ulozi popisy jednotlivych fotiek
     public function upravaPopisov($values) {
         foreach ($values as $h => $k) {
             $galeria_values = array(
                 'photo_caption' => $k
             );
-            $this->connection->update('gallery_photos', $galeria_values)->where('id=%i', $h)->execute();
+            $this->connection->update('gallery_photos', $galeria_values)
+                ->where('id=%i', $h)
+                ->execute();
         }
     }
 
@@ -72,7 +99,7 @@ class UploadRepository extends Repository {
         $this->connection->commit();
     }
 
-    // odstrani galeriu s databazi 
+    // odstrani galeriu z databazy 
     public function odstranGaleriu($id) {
         $this->connection->begin();
         $this->connection->query("DELETE FROM gallery_photos WHERE photo_category = %i", $id);
@@ -80,7 +107,7 @@ class UploadRepository extends Repository {
         return true;
     }
 
-    // odstrani jednu fotku s databazi
+    // odstrani jednu fotku z databazy
     public function odstranFotku($id) {
         $this->connection->query("DELETE FROM gallery_photos WHERE id = %i", $id);
         return true;

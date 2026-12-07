@@ -1,10 +1,15 @@
 translation:
 	locales:
-		whitelist: [sk, en, cs] # povolené jazyky
-		default: sk             # predvolený jazyk
+		whitelist: [sk, en, cs]
+		default: sk
 		fallback: [sk]
 	dirs:
-		- %appDir%/lang         # priečinok, kde máte prekladové súbory
+		- %appDir%/lang
+	localeResolvers:
+		- Contributte\Translation\LocalesResolvers\Session
+		- Contributte\Translation\LocalesResolvers\Router
+		- Contributte\Translation\LocalesResolvers\Parameter
+		- Contributte\Translation\LocalesResolvers\Header
 
 php:
 	date.timezone: Europe/Prague

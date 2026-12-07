@@ -276,13 +276,17 @@ final class Template_5c98321629bb48a2 extends Latte\Runtime\Template
     <script src="';
 		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 144:18 */;
 		echo '/admin-assets/js/bootstrap.min.js"></script>
-
+    // toto tu je pre to fotky ked chcem menit poriadie
+    <script src="';
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 146:18 */;
+		echo '/admin-assets/js/jquery-ui.js"></script>
+    
     <!-- 2. Nette Forms a nette.ajax (lokálne) -->
     <script src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 147:18 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 149:18 */;
 		echo '/admin-assets/js/netteForms.js"></script>
     <script src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 148:18 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 150:18 */;
 		echo '/admin-assets/js/nette.ajax.js"></script>
     <script>
         $(function () {
@@ -292,10 +296,10 @@ final class Template_5c98321629bb48a2 extends Latte\Runtime\Template
 
     <!-- 3. Contributte DataGrid JS (lokálne) -->
     <script src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 156:18 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 158:18 */;
 		echo '/admin-assets/grido/js/datagrid.js"></script>
     <script src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 157:18 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 159:18 */;
 		echo '/admin-assets/grido/js/datagrid-instant-url-refresh.js"></script>
 
     <!-- 5. Vaše vlastné skripty -->
@@ -332,7 +336,7 @@ final class Template_5c98321629bb48a2 extends Latte\Runtime\Template
     </script>
 
 ';
-		$this->renderBlock('scripts', get_defined_vars()) /* pos 192:5 */;
+		$this->renderBlock('scripts', get_defined_vars()) /* pos 194:5 */;
 		echo '    
 <script>
 $(document).ready(function() {
@@ -390,7 +394,7 @@ $(document).ready(function() {
 	}
 
 
-	/** {block scripts} on line 192 */
+	/** {block scripts} on line 194 */
 	public function blockScripts(array $ʟ_args): void
 	{
 	}
